@@ -1,4 +1,4 @@
-# Operação Boa Viagem 🦈🌊
+# Crimes cibernéticos 🦈🌊
 
 Jogo feito em **Python + Pygame** para o projeto final de Introdução à Programação.
 Tema: **sustentabilidade**. Você surfa pelo mar de Boa Viagem recolhendo lixo antes que
