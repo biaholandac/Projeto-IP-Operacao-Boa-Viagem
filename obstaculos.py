@@ -1,14 +1,14 @@
 """
 obstaculos.py — O QUE ATRAPALHA O JOGADOR
 ===========================================
-Dono: Integrante 5 (Mundo: obstáculos + fase)
+Dono: Lucia
 
     Boia  -> o ÚNICO obstáculo. Bater nela aproxima o tubarão.
              Se o jogador estiver MERGULHANDO, passa por baixo sem bater.
-    Piche -> mancha de óleo. Encostar deixa o jogador lento por ~3 s.
+    Piche -> mancha de óleo. Encostar deixa o jogador lento por alguns segundos.
              (para fugir: trocar de faixa)
 
-O que JÁ FUNCIONA: as duas classes, batida na boia, mergulho por baixo, lentidão.
+As duas herdam de Obstaculo, que herda de ObjetoDoMar (ver objeto_mar.py).
 """
 
 import pygame
@@ -20,61 +20,44 @@ import recursos
 
 
 class Obstaculo(ObjetoDoMar):
-    """Classe-mãe dos obstáculos (hoje só tem dois, mas fica fácil criar mais)."""
+    """Classe-mãe dos obstáculos (fica fácil criar outros depois)."""
     pass
 
 
 class Boia(Obstaculo):
     tipo = "boia"
-    cor = LARANJA
     nome_imagem = "boia.png"
-    largura = 70
-    altura = 60
+    # TODO(Lucia): definir cor, largura e altura.
 
     def __init__(self, faixa, metro):
         super().__init__(faixa, metro)   # chama o __init__ da classe-mãe
-        self.atingida = False
+        self.atingida = False            # vira True quando o jogador bate
 
     def ao_colidir(self, partida):
-        if partida.jogador.mergulhando:
-            return  # passou por baixo! nada acontece
-        self.ativo = False        # não bate duas vezes na mesma boia
-        self.atingida = True
-        partida.bater_em_boia()
-        recursos.tocar_som("boia.wav")
+        """Se partida.jogador.mergulhando: não acontece nada (passou por baixo).
+        Senão: desativar a boia (para não bater duas vezes), marcar atingida,
+        chamar partida.bater_em_boia() e tocar "boia.wav"."""
+        # TODO(Lucia)
+        pass
 
     def desenhar(self, tela, z):
-        if self.imagem is not None:
-            super().desenhar(tela, z)
-            return
-        # Placeholder: boia laranja com listra branca
-        x, y, s = projetar(self.faixa, z)
-        r = recursos.desenhar_sprite(tela, None, x, y, self.largura * s, self.altura * s, self.cor)
-        faixa_branca = pygame.Rect(r.left, r.top + r.height // 3, r.width, max(1, r.height // 4))
-        pygame.draw.rect(tela, BRANCO, faixa_branca)
-        # TODO(Integrante 5 - Mundo): quando self.atingida for True, desenhar a boia
-        #      "empurrada" para o lado ou balançando, para mostrar a batida.
+        """Com imagem: use o desenhar da classe-mãe (super().desenhar(tela, z)).
+        Sem imagem: desenhe uma boia provisória (ex.: retângulo laranja com listra)."""
+        # TODO(Lucia)
+        pass
 
 
 class Piche(Obstaculo):
     tipo = "piche"
-    cor = PRETO
     nome_imagem = "piche.png"
-    largura = 120
-    altura = 18
+    # TODO(Lucia): definir cor, largura e altura (bem achatado).
 
     def ao_colidir(self, partida):
-        self.ativo = False
-        partida.jogador.ativar_lentidao()
-        recursos.tocar_som("piche.wav")
+        """Desativar o piche, chamar partida.jogador.ativar_lentidao() e tocar "piche.wav"."""
+        # TODO(Lucia)
+        pass
 
     def desenhar(self, tela, z):
-        if self.imagem is not None:
-            super().desenhar(tela, z)
-            return
-        # Placeholder: mancha preta achatada (elipse)
-        x, y, s = projetar(self.faixa, z)
-        mancha = pygame.Rect(0, 0, max(1, int(self.largura * s)), max(1, int(self.altura * s)))
-        mancha.midbottom = (int(x), int(y))
-        pygame.draw.ellipse(tela, self.cor, mancha)
-        # TODO(Integrante 5 - Mundo): brilho/reflexo na mancha para parecer óleo.
+        """Com imagem: super().desenhar(tela, z). Sem imagem: uma elipse preta achatada."""
+        # TODO(Lucia)
+        pass

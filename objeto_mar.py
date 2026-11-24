@@ -1,7 +1,7 @@
 """
 objeto_mar.py — CLASSE-MÃE DE TUDO QUE FICA PARADO NO MAR
 ===========================================================
-Dono: Integrante 5 (Mundo: obstáculos + fase)
+Dono: Clara
 
 Latas, sacos, garrafas, boias e piche têm muita coisa em comum:
     - uma faixa (0, 1, 2) e uma posição fixa na pista (em metros)
@@ -9,18 +9,12 @@ Latas, sacos, garrafas, boias e piche têm muita coisa em comum:
     - algo que acontece quando o jogador encosta neles
 
 Então criamos UMA classe-mãe (ObjetoDoMar) com o que é comum, e as classes-filhas
-(Lata, Boia, ...) HERDAM dela e só mudam o que é diferente. Isso é HERANÇA (POO).
+(Coletavel, Obstaculo, Lata, Boia...) HERDAM dela e só mudam o que é diferente.
+Isso é HERANÇA (POO).
 
 Cada filha reescreve o método ao_colidir(partida) do seu jeito: a partida chama
 o MESMO método em qualquer objeto, sem saber se é lata ou boia. Isso é
-POLIMORFISMO (POO). :)
-
-Para criar um tipo novo, basta:
-    class MeuObjeto(ObjetoDoMar):
-        cor = VERDE
-        nome_imagem = "meu_objeto.png"
-        def ao_colidir(self, partida):
-            ...
+POLIMORFISMO (POO).
 """
 
 from config import *
@@ -41,17 +35,21 @@ class ObjetoDoMar:
         self.metro = metro    # posição fixa na pista (metros desde o início)
         self.ativo = True     # pode colidir? (vira False depois de coletado/atingido)
         self.visivel = True   # deve ser desenhado?
-        self.imagem = recursos.carregar_imagem(self.nome_imagem) if self.nome_imagem else None
+        self.imagem = None
+        # TODO(Clara): se a classe tiver nome_imagem, carregar com recursos.carregar_imagem.
 
     def ao_colidir(self, partida):
-        """O que acontece quando o jogador encosta. As filhas reescrevem isso."""
+        """O que acontece quando o jogador encosta. Na mãe: nada.
+        As filhas reescrevem este método."""
         pass
 
     def desenhar(self, tela, z):
-        """Desenha o objeto, sabendo que ele está 'z' metros à frente do jogador."""
-        x, y, s = projetar(self.faixa, z)
-        recursos.desenhar_sprite(tela, self.imagem, x, y, self.largura * s, self.altura * s, self.cor)
+        """Desenha o objeto, sabendo que ele está 'z' metros à frente do jogador.
+        Dica: x, y, s = projetar(self.faixa, z) e depois recursos.desenhar_sprite(...)
+        com largura * s e altura * s."""
+        # TODO(Clara)
+        pass
 
     def __repr__(self):
-        # Só para ajudar no print() quando estiver depurando
+        # Só para ajudar no print() quando estiver procurando um erro
         return f"{self.__class__.__name__}(faixa={self.faixa}, metro={self.metro})"

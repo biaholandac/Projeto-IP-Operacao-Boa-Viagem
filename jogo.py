@@ -1,7 +1,7 @@
 """
 jogo.py — O "MOTOR": abre a janela, roda o loop e troca de tela
 =================================================================
-Dono: Integrante 6 (Base: loop, telas, HUD, timer)
+Dono: Bia H
 
 O LOOP DO JOGO (o coração de qualquer jogo):
 
@@ -12,10 +12,15 @@ O LOOP DO JOGO (o coração de qualquer jogo):
         4. mostrar o desenho na janela          -> pygame.display.flip()
 
 Isso roda 60 vezes por segundo (FPS). "dt" é quanto tempo passou desde o
-quadro anterior (~0,016 s). Usamos dt para que a velocidade do jogo seja a
-mesma em computadores rápidos e lentos.
+quadro anterior (~0,016 s). Usando dt, a velocidade do jogo fica a mesma em
+computadores rápidos e lentos.
 
-ESTADOS: o jogo está sempre em UMA tela. O nome da tela atual fica em self.estado.
+ESTADOS: o jogo está sempre em UMA tela (menu, intro, jogando, vitoria,
+captura, derrota_tempo). O nome da tela atual fica em self.estado.
+
+O QUE JÁ EXISTE: só o loop mínimo, que abre uma janela azul vazia e fecha
+quando você clica no X. Serve para testar se o pygame funciona.
+O resto é com o grupo (procure os TODO).
 """
 
 import pygame
@@ -30,53 +35,67 @@ from cenas_tubarao import TelaCaptura, TelaVitoria
 class Jogo:
     def __init__(self):
         pygame.init()
-        recursos.iniciar_audio()
         self.tela = pygame.display.set_mode((LARGURA, ALTURA))
         pygame.display.set_caption(TITULO)
         self.relogio = pygame.time.Clock()
         self.rodando = True
-        self.partida = Partida()   # a partida atual (recriada a cada "jogar")
 
-        # Nome do estado -> objeto da tela
-        self.telas = {
-            "menu": TelaMenu(self),
-            "intro": TelaIntro(self),
-            "jogando": TelaJogo(self),
-            "vitoria": TelaVitoria(self),
-            "captura": TelaCaptura(self),
-            "derrota_tempo": TelaDerrotaTempo(self),
-        }
-        self.estado = None
-        self.tela_atual = None
-        self.mudar_estado("menu")
+        # TODO(Bia H): ligar o som com recursos.iniciar_audio() (função da Clara).
+
+        # A partida atual (deve ser recriada a cada "jogar de novo")
+        self.partida = None
+        # TODO(Bia H): criar a partida com Partida()
+
+        # Dicionário: nome do estado -> objeto da tela
+        # Ex.: {"menu": TelaMenu(self), "intro": TelaIntro(self), ...}
+        self.telas = {}
+        # TODO(Bia H): preencher self.telas com as 6 telas importadas lá em cima.
+
+        self.estado = None       # nome da tela atual (ex.: "menu")
+        self.tela_atual = None   # objeto da tela atual
+        # TODO(Bia H): começar no menu (chamar self.mudar_estado("menu")).
 
     def mudar_estado(self, nome):
-        self.estado = nome
-        self.tela_atual = self.telas[nome]
-        self.tela_atual.ao_entrar()
+        """Troca a tela atual pela tela chamada 'nome'.
+
+        Deve: guardar o nome em self.estado, pegar a tela certa no dicionário
+        self.telas e chamar ao_entrar() dessa tela.
+        """
+        # TODO(Bia H)
+        pass
 
     def nova_partida(self):
-        self.partida = Partida()
+        """Joga fora a partida antiga e cria uma nova (para jogar de novo)."""
+        # TODO(Bia H)
+        pass
 
     def sair(self):
+        """Faz o loop principal parar (o jogo fecha)."""
         self.rodando = False
 
     def passo(self, dt, eventos):
-        """UM quadro do jogo. Separado do loop para os testes poderem chamar."""
-        for evento in eventos:
-            if evento.type == pygame.QUIT:
-                self.sair()
-            else:
-                self.tela_atual.lidar_evento(evento)
-        self.tela_atual.atualizar(dt)
-        self.tela_atual.desenhar(self.tela)
+        """UM quadro do jogo: eventos -> atualizar -> desenhar.
+
+        Fica separado do loop para os testes poderem chamar quadro a quadro.
+        Deve: para cada evento, se for pygame.QUIT chamar self.sair(); senão,
+        passar o evento para self.tela_atual.lidar_evento(evento). Depois chamar
+        self.tela_atual.atualizar(dt) e self.tela_atual.desenhar(self.tela).
+        """
+        # TODO(Bia H)
+        pass
 
     def executar(self):
         """O loop principal. Só termina quando self.rodando vira False."""
         while self.rodando:
             # tick(FPS) espera o tempo certo e diz quantos milissegundos passaram
             dt = self.relogio.tick(FPS) / 1000
-            dt = min(dt, 0.05)  # se o PC travar, não deixa o jogo "pular" demais
-            self.passo(dt, pygame.event.get())
-            pygame.display.flip()
+
+            # Loop MÍNIMO provisório: só deixa fechar a janela e pinta de azul.
+            # TODO(Bia H): trocar as 4 linhas abaixo por self.passo(dt, pygame.event.get())
+            for evento in pygame.event.get():
+                if evento.type == pygame.QUIT:
+                    self.sair()
+            self.tela.fill(AZUL_MAR)
+
+            pygame.display.flip()   # mostra na janela o que foi desenhado
         pygame.quit()

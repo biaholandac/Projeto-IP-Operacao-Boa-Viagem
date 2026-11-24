@@ -3,6 +3,9 @@ config.py — CONSTANTES DO JOGO
 ================================
 Dono: TODOS (combinem no grupo antes de mudar um valor!)
 
+Este é o único arquivo que já vem preenchido: são só números combinados pelo
+grupo. Os valores são um ponto de partida; ajustem jogando.
+
 Aqui ficam todos os números "mágicos" do jogo: tamanho da tela, velocidades,
 tempos, pontos e cores. Assim ninguém escreve 960 ou 120 espalhado pelo código:
 todo mundo usa o nome da constante (ex.: LARGURA, TEMPO_LIMITE).
@@ -79,7 +82,7 @@ PONTOS_GARRAFA = 50
 PONTOS_BONUS_POR_SEGUNDO = 10     # bônus por segundo que sobrar no timer ao vencer
 
 # ---------------------------------------------------------------------------
-# CORES (R, G, B) — usadas nos desenhos provisórios (antes dos sprites)
+# CORES (R, G, B) — úteis para desenhar retângulos enquanto não há sprites
 # ---------------------------------------------------------------------------
 BRANCO = (255, 255, 255)
 PRETO = (0, 0, 0)

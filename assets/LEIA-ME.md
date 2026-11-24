@@ -1,8 +1,11 @@
 # Pasta de assets (imagens e sons)
 
-Dono: **Integrante 1 (Arte + som + design da fase)**
+Dono: **João** (arte, sons e mapa da fase) — não mexe em código.
 
-O jogo procura os arquivos abaixo. **Se um arquivo não existir, o jogo continua
+É só salvar os arquivos aqui com os nomes da tabela. Quem programa cada parte
+vai carregar essas imagens e sons pelo `recursos.py` (da Clara).
+
+O jogo procura os arquivos abaixo. A ideia combinada é: **se um arquivo não existir, o jogo continua
 funcionando** e desenha um retângulo colorido no lugar (ou fica sem aquele som).
 Então dá para ir colocando os arquivos aos poucos.
 

@@ -1,23 +1,20 @@
 """
 tubarao.py — O TUBARÃO QUE PERSEGUE O JOGADOR
 ===============================================
-Dono: Integrante 3 (Tubarão)
+Dono: Luiza
 
 Ideia: o tubarão não é um objeto "no mar à frente". Ele está ATRÁS do jogador.
-Guardamos só UM número: self.distancia = quantos metros ele está atrás.
+Basta guardar UM número: self.distancia = quantos metros ele está atrás.
 
     - Se o jogador vai mais rápido que o tubarão, a distância aumenta.
     - Se o jogador vai mais devagar (piche!), a distância diminui.
     - Bater na boia: aproximar(...)   |  Coletar item: afastar(...)
     - distancia <= 0  -> pegou o jogador (cena de captura)
 
-O que aparece na tela:
+O que deve aparecer na tela:
     - Nos primeiros segundos: o tubarão INTEIRO (para o jogador saber que ele existe).
     - Depois: nada... até ele chegar perto. Aí aparece só a BARBATANA e toca a
       música de tensão.
-
-O que JÁ FUNCIONA: distância, aproximar/afastar, aparecer no início, barbatana
-simples, troca de música normal <-> tensão.
 """
 
 import math
@@ -30,103 +27,89 @@ import recursos
 
 class Tubarao:
     def __init__(self):
-        self.distancia = TUBARAO_DISTANCIA_INICIAL
+        # TODO(Luiza): dar os valores iniciais certos (veja config.py).
+        self.distancia = 0.0         # metros atrás do jogador
         self.tempo_em_jogo = 0.0     # segundos desde que a partida começou
-        self.x_tela = CENTRO_X       # x onde a barbatana é desenhada (segue o jogador)
+        self.x_tela = 0              # x onde a barbatana é desenhada (segue o jogador)
 
-        self.imagem_corpo = recursos.carregar_imagem("tubarao.png")
-        self.imagem_barbatana = recursos.carregar_imagem("barbatana.png")
+        # Imagens "tubarao.png" e "barbatana.png" (carregar com recursos.py)
+        self.imagem_corpo = None
+        self.imagem_barbatana = None
+        # TODO(Luiza): carregar as imagens.
 
     # ------------------------------------------------------------------
     # PERGUNTAS (outras partes do código usam)
     # ------------------------------------------------------------------
     def esta_perto(self):
-        return self.distancia < TUBARAO_DISTANCIA_PERIGO
+        """True se a distância é menor que TUBARAO_DISTANCIA_PERIGO."""
+        # TODO(Luiza)
+        return False
 
     def pegou_jogador(self):
-        return self.distancia <= 0
+        """True se a distância chegou a 0."""
+        # TODO(Luiza)
+        return False
 
     def esta_aparecendo(self):
-        """True nos primeiros segundos da partida (tubarão inteiro na tela)."""
-        return self.tempo_em_jogo < TUBARAO_TEMPO_APARICAO
+        """True nos primeiros TUBARAO_TEMPO_APARICAO segundos da partida."""
+        # TODO(Luiza)
+        return False
 
     def proximidade(self):
-        """0.0 = longe (no limite do perigo) ... 1.0 = colado no jogador."""
-        p = 1 - self.distancia / TUBARAO_DISTANCIA_PERIGO
-        return max(0.0, min(1.0, p))
+        """Número de 0.0 (longe, no limite do perigo) a 1.0 (colado no jogador).
+        Útil para a barbatana crescer conforme ele chega perto."""
+        # TODO(Luiza)
+        return 0.0
 
     # ------------------------------------------------------------------
     # AÇÕES
     # ------------------------------------------------------------------
     def aproximar(self, metros):
-        self.distancia = max(0.0, self.distancia - metros)
+        """Diminui a distância (sem passar de 0)."""
+        # TODO(Luiza)
+        pass
 
     def afastar(self, metros):
-        self.distancia = min(TUBARAO_DISTANCIA_MAXIMA, self.distancia + metros)
+        """Aumenta a distância (sem passar de TUBARAO_DISTANCIA_MAXIMA)."""
+        # TODO(Luiza)
+        pass
 
     # ------------------------------------------------------------------
     # ATUALIZAR
     # ------------------------------------------------------------------
     def atualizar(self, dt, jogador):
-        self.tempo_em_jogo += dt
-
-        # Diferença de velocidade muda a distância
-        self.distancia += (jogador.velocidade() - TUBARAO_VELOCIDADE) * dt
-        self.distancia = max(0.0, min(TUBARAO_DISTANCIA_MAXIMA, self.distancia))
-
-        # A barbatana segue o jogador "com atraso" (fica mais natural)
-        x_jogador, _, _ = projetar(jogador.posicao_visual, 0)
-        self.x_tela += (x_jogador - self.x_tela) * min(1.0, 3 * dt)
-
-        self.atualizar_musica()
+        """Um quadro do tubarão. Deve:
+            1. somar dt em tempo_em_jogo
+            2. mudar a distância pela diferença de velocidade:
+               (jogador.velocidade() - TUBARAO_VELOCIDADE) * dt
+            3. fazer x_tela seguir o x do jogador na tela
+            4. chamar atualizar_musica()
+        """
+        # TODO(Luiza)
+        pass
 
     def atualizar_musica(self):
-        if self.esta_perto():
-            recursos.tocar_musica("tensao.ogg")
-        else:
-            recursos.tocar_musica("tema.ogg")
+        """Perto: tocar "tensao.ogg". Longe: tocar "tema.ogg" (use recursos.tocar_musica)."""
+        # TODO(Luiza)
+        pass
 
     # ------------------------------------------------------------------
     # DESENHAR
     # ------------------------------------------------------------------
     def desenhar(self, tela):
-        if self.esta_aparecendo():
-            self.desenhar_corpo_inteiro(tela)
-        elif self.esta_perto():
-            self.desenhar_barbatana(tela)
+        """Aparecendo -> desenhar_corpo_inteiro; perto -> desenhar_barbatana;
+        senão, não desenha nada."""
+        # TODO(Luiza)
+        pass
 
     def desenhar_corpo_inteiro(self, tela):
-        """Aparição do início: o tubarão sobe atrás do jogador e depois afunda."""
-        # t vai de 0 a 1 durante a aparição; sin(t*pi) sobe e desce
-        t = self.tempo_em_jogo / TUBARAO_TEMPO_APARICAO
-        subida = math.sin(t * math.pi)
-        y = ALTURA + 60 - 100 * subida
-
-        if self.imagem_corpo is not None:
-            recursos.desenhar_sprite(tela, self.imagem_corpo, self.x_tela, y, 260, 120, CINZA)
-        else:
-            corpo = pygame.Rect(0, 0, 260, 90)
-            corpo.midbottom = (int(self.x_tela), int(y))
-            pygame.draw.ellipse(tela, CINZA, corpo)
-            pygame.draw.circle(tela, PRETO, (corpo.right - 40, corpo.centery - 10), 6)  # olho
-            self._triangulo_barbatana(tela, self.x_tela, corpo.top + 10, 70)
-        # TODO(Integrante 3 - Tubarão): deixar essa aparição mais dramática
-        #      (sprite, som de "splash" no começo, espuma ao redor).
+        """Aparição do início: o tubarão sobe atrás do jogador e depois afunda.
+        Dica: math.sin() vai de 0 a 1 e volta a 0, bom para subir e descer."""
+        # TODO(Luiza)
+        pass
 
     def desenhar_barbatana(self, tela):
-        """Só a barbatana, cada vez maior e mais alta conforme ele se aproxima."""
-        p = self.proximidade()
-        altura = 30 + 60 * p
-        y_base = ALTURA + 10 - 70 * p
-        if self.imagem_barbatana is not None:
-            recursos.desenhar_sprite(tela, self.imagem_barbatana, self.x_tela, y_base,
-                                     altura * 0.8, altura, CINZA)
-        else:
-            self._triangulo_barbatana(tela, self.x_tela, y_base, altura)
-        # TODO(Integrante 3 - Tubarão): fazer a barbatana "zigue-zaguear"
-        #      (dica: somar math.sin(self.tempo_em_jogo * 4) * 30 ao x).
-        # TODO(Integrante 3 - Tubarão): desenhar um rastro de espuma atrás dela.
-
-    def _triangulo_barbatana(self, tela, x, y_base, altura):
-        pontos = [(x - altura * 0.35, y_base), (x + altura * 0.4, y_base), (x + altura * 0.1, y_base - altura)]
-        pygame.draw.polygon(tela, CINZA_ESCURO, pontos)
+        """Só a barbatana, cada vez maior conforme ele se aproxima (use proximidade()).
+        Sem imagem, um triângulo com pygame.draw.polygon serve."""
+        # TODO(Luiza)
+        pass
