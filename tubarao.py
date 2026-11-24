@@ -27,10 +27,10 @@ import recursos
 
 class Tubarao:
     def __init__(self):
-        # TODO(Luiza): dar os valores iniciais certos (veja config.py).
-        self.distancia = 0.0         # metros atrás do jogador
+        #valores do config
+        self.distancia = TUBARAO_DISTANCIA_INICIAL         # metros atrás do jogador
         self.tempo_em_jogo = 0.0     # segundos desde que a partida começou
-        self.x_tela = 0              # x onde a barbatana é desenhada (segue o jogador)
+        self.x_tela = 0.0             # x onde a barbatana é desenhada (segue o jogador)
 
         # Imagens "tubarao.png" e "barbatana.png" (carregar com recursos.py)
         self.imagem_corpo = None
@@ -42,37 +42,41 @@ class Tubarao:
     # ------------------------------------------------------------------
     def esta_perto(self):
         """True se a distância é menor que TUBARAO_DISTANCIA_PERIGO."""
-        # TODO(Luiza)
-        return False
+        if self.distancia < TUBARAO_DISTANCIA_PERIGO:
+            return True
+        else:
+            return False
 
     def pegou_jogador(self):
         """True se a distância chegou a 0."""
-        # TODO(Luiza)
-        return False
+        if self.distancia <= 0:
+            return True
+        else:
+            return False
 
     def esta_aparecendo(self):
         """True nos primeiros TUBARAO_TEMPO_APARICAO segundos da partida."""
-        # TODO(Luiza)
-        return False
+        if self.tempo_em_jogo < TUBARAO_TEMPO_APARICAO:
+            return True
+        else:
+            return False
 
     def proximidade(self):
         """Número de 0.0 (longe, no limite do perigo) a 1.0 (colado no jogador).
         Útil para a barbatana crescer conforme ele chega perto."""
-        # TODO(Luiza)
-        return 0.0
+        valor = 1 - self.distancia / TUBARAO_DISTANCIA_PERIGO
+        return max(0.0, min(1.0, valor))
 
     # ------------------------------------------------------------------
     # AÇÕES
     # ------------------------------------------------------------------
     def aproximar(self, metros):
         """Diminui a distância (sem passar de 0)."""
-        # TODO(Luiza)
-        pass
+        self.distancia = max(0, self.distancia - metros)
 
     def afastar(self, metros):
         """Aumenta a distância (sem passar de TUBARAO_DISTANCIA_MAXIMA)."""
-        # TODO(Luiza)
-        pass
+        self.distancia = min(TUBARAO_DISTANCIA_MAXIMA, self.distancia + metros)
 
     # ------------------------------------------------------------------
     # ATUALIZAR

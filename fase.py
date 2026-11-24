@@ -2,12 +2,6 @@
 fase.py — MONTA A FASE E DESENHA O MAR
 ========================================
 Dono: Bia N
-
-A classe Fase deve:
-    1. ler as posições do arquivo fase_dados.py (feito pelo João)
-    2. criar um objeto (Lata, Boia, ...) para cada posição e guardar todos
-       na lista self.objetos
-    3. desenhar o céu, o mar, as faixas e os objetos que estão à vista
 """
 
 import pygame
@@ -20,50 +14,100 @@ import fase_dados
 
 
 class Fase:
+
+    #lista de obj
+
     def __init__(self):
         self.comprimento = fase_dados.COMPRIMENTO
         self.objetos = []   # todos os objetos do mar (latas, boias, piches...)
-        # TODO(Bia N): para cada (faixa, metro) de fase_dados.LATAS, criar
-        #      Lata(faixa, metro) e colocar em self.objetos. Fazer o mesmo com
-        #      SACOS (SacoPlastico), GARRAFAS (GarrafaVidro), BOIAS (Boia)
-        #      e PICHES (Piche).
 
-    # ------------------------------------------------------------------
+        receitas = [
+            (fase_dados.LATAS, Lata),
+            (fase_dados.SACOS, SacoPlastico),
+            (fase_dados.GARRAFAS, GarrafaVidro),
+            (fase_dados.BOIAS, Boia),
+            (fase_dados.PICHES, Piche)
+        ]
+
+        for posicoes, Classe in receitas:
+            for faixa, metro in posicoes:
+                self.objetos.append(Classe(faixa, metro))
+        
+    #contador obj
+
     def total_de(self, tipo):
-        """Quantos objetos de um tipo existem na fase (ex.: total_de("lata"))."""
-        # TODO(Bia N)
-        return 0
+        soma = 0
+        for obj in self.objetos:
+            if obj.tipo == tipo:
+                soma +=1
+                
+        return soma
+
+    #fim da "pista"
 
     def chegou_ao_fim(self, metros_jogador):
-        """True se o jogador já passou do comprimento da pista."""
-        # TODO(Bia N)
+        if metros_jogador >= self.comprimento:
+            return True
         return False
 
+    #obj visiveis
+
+    # 1° pegar dist 
+    def pegar_z(par):
+        return par[1]
+
+    #2° filtrar por dist
     def objetos_a_vista(self, metros_jogador):
-        """Lista de (objeto, z) que devem aparecer, do MAIS LONGE para o MAIS PERTO.
+        lista_vista = []
 
-        z = obj.metro - metros_jogador (quantos metros à frente o objeto está).
-        Só entram objetos com obj.visivel e esta_visivel(z).
-        Desenhar nessa ordem faz o que está perto ficar "por cima" do que está longe.
-        """
-        # TODO(Bia N)
-        return []
+        for obj in self.objetos:
+           
+           #qnts metros a frente
+           z = obj.metro -metros_jogador
 
-    # ------------------------------------------------------------------
+           #n coletados a vista
+           if obj.visivel and esta_visivel(z):
+               lista_vista.append((obj, z))
+
+        # mais longe -> mais perto
+        lista_vista.sort(key= self.pegar_z, reverse = True)
+        return lista_vista
+
     # DESENHO
-    # ------------------------------------------------------------------
+  
     def desenhar_mar(self, tela, metros_jogador):
-        """Desenha o fundo: céu, mar e as divisórias entre as 3 faixas.
+        #céu e mar
+        tela.fill(AZUL_CEU)
+        pygame.draw.rect(tela, AZUL_MAR, (0, HORIZONTE_Y, LARGURA, ALTURA - HORIZONTE_Y))
 
-        Dica: o horizonte fica em HORIZONTE_Y. Use projetar() para achar onde
-        as linhas das faixas ficam perto e longe. Linhas de "onda" que andam
-        junto com metros_jogador dão a sensação de movimento.
-        """
-        # TODO(Bia N)
-        # TODO(Bia N, extra): orla de Boa Viagem no horizonte e linha de chegada.
-        pass
+        #ondas
+        espaco = 10
+        z = espaco - (metros_jogador %espaco)
+
+        while z<DISTANCIA_VISIVEL:
+            _, y, s =projetar(FAIXA_MEIO, z)
+            meia_largura = int(DISTANCIA_FAIXAS * 1.6 *s)
+
+            pygame.draw.line(tela, AZUL_MAR_FUNDO, (CENTRO_X - meia_largura, int(y)),
+                             (CENTRO_X + meia_largura, int(y)), 1)
+            z+=espaco
+
+        #divisoria faixas
+        for divisoria in (0.5, 1.5):
+            x_perto, y_perto = projetar(divisoria, -5)
+            x_longe, y_longe = projetar(divisoria, DISTANCIA_VISIVEL)
+
+            pygame.draw.line(tela, BRANCO, (x_perto, y_perto), (x_longe, y_longe), 2)
+
+        #chegada
+        z_chegada = self.comprimento - metros_jogador
+        if -2.0 <z_chegada <DISTANCIA_VISIVEL:
+            self.desenhar_linha_chegada(tela, z_chegada)
+
+        # TODO(Lucia): orla de Boa Viagem no horizonte (combinar o nome da função)
+
+    #desenhar obj
 
     def desenhar_objetos(self, tela, metros_jogador):
-        """Chama obj.desenhar(tela, z) para cada objeto à vista."""
-        # TODO(Bia N)
-        pass
+        for obj, z in self.objetos_a_vista(metros_jogador):
+            obj.desenhar(tela, z)
