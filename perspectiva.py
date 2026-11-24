@@ -2,60 +2,48 @@
 perspectiva.py — CONVERTE "POSIÇÃO NO MAR" EM "POSIÇÃO NA TELA"
 =================================================================
 Dono: Lucia
-
-O jogo é visto DE TRÁS do jogador, como um corredor que vai até o horizonte.
-Coisas longe aparecem pequenas e perto do horizonte; coisas perto aparecem
-grandes e embaixo na tela.
-
-Cada objeto do mundo tem:
-    - faixa: 0, 1 ou 2  (esquerda, meio, direita)
-    - z: quantos METROS ele está à frente do jogador
-         (z = 0 -> na altura do jogador; z = 50 -> lá longe; z < 0 -> já passou)
-
-A função projetar(faixa, z) devolve (x, y, escala) para desenhar na tela.
-Todo mundo que desenha algo no mar vai usar essa função.
-
-Valores úteis em config.py: CENTRO_X, HORIZONTE_Y, JOGADOR_Y,
-DISTANCIA_FAIXAS, DISTANCIA_CAMERA, DISTANCIA_VISIVEL.
-Dica de pesquisa: "projeção em perspectiva", "ponto de fuga".
 """
 
-from config import (NUM_FAIXAS, CENTRO_X, HORIZONTE_Y, JOGADOR_Y,
-                    DISTANCIA_FAIXAS, DISTANCIA_CAMERA, DISTANCIA_VISIVEL)
+from config import (
+    NUM_FAIXAS,
+    CENTRO_X,
+    HORIZONTE_Y,
+    JOGADOR_Y,
+    DISTANCIA_FAIXAS,
+    DISTANCIA_CAMERA,
+    DISTANCIA_VISIVEL,
+)
 
 
 def escala(z):
-    """Quanto um objeto a 'z' metros deve ser aumentado/diminuído.
-
-    Deve dar 1.0 na altura do jogador (z = 0) e ir diminuindo com a distância,
-    chegando perto de 0 no horizonte. Cuidado para nunca dividir por zero.
-    """
-    # TODO(Lucia)
-    return 1.0
+    # Calcula o tamanho do objeto na tela dependendo da distancia (z).
+    # Quando z = 0 (na linha do jogador), o resultado da 1.0 (tamanho normal).
+    # O max evita que a conta de baixo zere ou fique negativa se o objeto ja passou.
+    z = max(z, -DISTANCIA_CAMERA * 0.8)
+    return DISTANCIA_CAMERA / (DISTANCIA_CAMERA + z)
 
 
 def deslocamento_faixa(faixa):
-    """Transforma a faixa 0, 1, 2 em -1, 0, +1 (esquerda, centro, direita).
-
-    Deve aceitar números quebrados (ex.: 1.5), para animar a troca de faixa.
-    """
-    # TODO(Lucia)
-    return 0
+    # Converte o numero da faixa (0, 1, 2) para (-1, 0, +1) em relacao ao meio da tela.
+    # Assim fica facil saber se tem que puxar o desenho pra esquerda (-), manter no centro (0), direita (+)
+    return faixa - (NUM_FAIXAS - 1) / 2
 
 
 def projetar(faixa, z):
-    """Recebe (faixa, z em metros) e devolve (x, y, escala) na tela.
+    # Transforma a posicao do objeto no mar (faixa e distancia z) na posicao real da tela (x, y)
+    # tambem devolve a escala para redimensionar o desenho.
+    s = escala(z)
 
-    x, y = ponto onde o objeto "encosta" na água (a base dele).
-    escala = multiplique o tamanho do desenho por esse número.
-    Com z = 0, y deve ser JOGADOR_Y; bem longe, y chega perto de HORIZONTE_Y.
-    """
-    # TODO(Lucia)
-    return CENTRO_X, JOGADOR_Y, 1.0
+    # No eixo X: sai do meio da tela e vai para a esquerda ou direita conforme chega perto
+    x = CENTRO_X + deslocamento_faixa(faixa) * DISTANCIA_FAIXAS * s
+
+    # No eixo Y: vai descendo da linha do horizonte ate a altura do jogador conforme se aproxima
+    y = HORIZONTE_Y + (JOGADOR_Y - HORIZONTE_Y) * s
+
+    return x, y, s
 
 
 def esta_visivel(z):
-    """True se um objeto a 'z' metros à frente deve ser desenhado
-    (um pouco atrás do jogador até DISTANCIA_VISIVEL)."""
-    # TODO(Lucia)
-    return False
+    # Diz se o objeto deve aparecer na tela:
+    # mostra desde um pouquinho antes do jogador (-2m) ate o limite de visao la na frente.
+    return -2.0 < z < DISTANCIA_VISIVEL
