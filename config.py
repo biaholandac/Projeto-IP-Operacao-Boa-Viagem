@@ -48,6 +48,8 @@ TEMPO_LIMITE = 120       # segundos para cumprir a meta (2 minutos)
 META_LATAS = 6
 META_SACOS = 6
 ALCANCE_COLISAO = 1.0    # (metros) distância em que jogador e objeto "se tocam"
+LARGURA_LINHA_CHEGADA = 3.0   # (metros) profundidade da faixa quadriculada
+COLUNAS_LINHA_CHEGADA = 12    # quantos quadrados cabem na largura da pista
 
 # ---------------------------------------------------------------------------
 # JOGADOR
