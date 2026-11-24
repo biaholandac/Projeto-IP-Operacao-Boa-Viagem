@@ -44,58 +44,47 @@ class Jogo:
 
         # A partida atual (deve ser recriada a cada "jogar de novo")
         self.partida = None
-        # TODO(Bia H): criar a partida com Partida()
+        self.nova_partida()
+        # dicionário com as telas no import: nome do estado -> objeto da tela
 
-        # Dicionário: nome do estado -> objeto da tela
-        # Ex.: {"menu": TelaMenu(self), "intro": TelaIntro(self), ...}
-        self.telas = {}
-        # TODO(Bia H): preencher self.telas com as 6 telas importadas lá em cima.
-
-        self.estado = None       # nome da tela atual (ex.: "menu")
-        self.tela_atual = None   # objeto da tela atual
-        # TODO(Bia H): começar no menu (chamar self.mudar_estado("menu")).
+        self.telas = { "menu": TelaMenu(self), "intro": TelaIntro(self), "jogando": TelaJogo(self), "vitoria": TelaVitoria(self), "captura": TelaCaptura(self), "derrota_tempo": TelaDerrotaTempo(self) }
+        #nome da tela
+        self.estado = None  
+        #objeto da tela    
+        self.tela_atual = None   
+        self.mudar_estado("menu")
 
     def mudar_estado(self, nome):
-        """Troca a tela atual pela tela chamada 'nome'.
-
-        Deve: guardar o nome em self.estado, pegar a tela certa no dicionário
-        self.telas e chamar ao_entrar() dessa tela.
-        """
-        # TODO(Bia H)
-        pass
+        # troca a tela atual pela tela 'nome'
+        self.estado = nome
+        self.tela_atual = self.telas[nome]
+        self.tela_atual.ao_entrar()
 
     def nova_partida(self):
-        """Joga fora a partida antiga e cria uma nova (para jogar de novo)."""
-        # TODO(Bia H)
-        pass
+        #sai da partida antiga e cria uma nova (para jogar de novo)
+        self.partida = Partida()
 
     def sair(self):
         """Faz o loop principal parar (o jogo fecha)."""
         self.rodando = False
 
     def passo(self, dt, eventos):
-        """UM quadro do jogo: eventos -> atualizar -> desenhar.
-
-        Fica separado do loop para os testes poderem chamar quadro a quadro.
-        Deve: para cada evento, se for pygame.QUIT chamar self.sair(); senão,
-        passar o evento para self.tela_atual.lidar_evento(evento). Depois chamar
-        self.tela_atual.atualizar(dt) e self.tela_atual.desenhar(self.tela).
-        """
-        # TODO(Bia H)
-        pass
+        # é um quadro do jogo: eventos -> atualizar -> desenhar
+        for evento in eventos:
+            if evento.type == pygame.QUIT:
+                self.sair()
+            else:
+                self.tela_atual.lidar_evento(evento)
+        self.tela_atual.atualizar(dt)
+        self.tela_atual.desenhar(self.tela)
 
     def executar(self):
-        """O loop principal. Só termina quando self.rodando vira False."""
+        #loop principal, só termina quando self.rodando vira False
         while self.rodando:
             # tick(FPS) espera o tempo certo e diz quantos milissegundos passaram
             dt = self.relogio.tick(FPS) / 1000
 
-            # Loop MÍNIMO provisório: só deixa fechar a janela e pinta de azul.
-            # TODO(Bia H): trocar as 4 linhas abaixo por self.passo(dt, pygame.event.get())
-            for evento in pygame.event.get():
-                if evento.type == pygame.QUIT:
-                    self.sair()
-            self.tela.fill(AZUL_MAR)
+            self.passo(dt, pygame.event.get())
 
             pygame.display.flip()   # mostra na janela o que foi desenhado
         pygame.quit()
