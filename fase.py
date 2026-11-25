@@ -1,7 +1,6 @@
 """
 fase.py — MONTA A FASE E DESENHA O MAR
-========================================
-Dono: Bia N
+Aluna: Beatriz Novo
 """
 
 import pygame
