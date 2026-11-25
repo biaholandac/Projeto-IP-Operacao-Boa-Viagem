@@ -55,10 +55,10 @@ COLUNAS_LINHA_CHEGADA = 12
 
 # m/s
 VELOCIDADE_NORMAL = 12.0
-# garrafa de vidro: vel x 1.5
-MULTIPLICADOR_TURBO = 1.5
-# piche: vel x 0.6
-MULTIPLICADOR_LENTIDAO = 0.6
+# garrafa de vidro: vel x 1.3
+MULTIPLICADOR_TURBO = 1.3
+# piche: vel x 0.75
+MULTIPLICADOR_LENTIDAO = 0.75
 DURACAO_TURBO = 3.0            
 DURACAO_LENTIDAO = 3.0        
 # seg debaixo dagua
