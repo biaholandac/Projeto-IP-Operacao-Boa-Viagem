@@ -6,7 +6,7 @@ Jogo desenvolvido em **Python e Pygame** como projeto final da disciplina de Int
 
 O jogador surfa pelo mar de Boa Viagem, recolhendo resíduos que estão espalhados pela pista enquanto tenta escapar de um tubarão. Durante a partida, é necessário desviar de obstáculos, utilizar mergulhos e aproveitar os itens encontrados para alcançar a meta antes que o tempo termine.
 
-**Equipe:** Bia H, Bia N, Clara, João, Lucia e Luiza.
+**Equipe:** Beatriz Novo, Beatriz Holanda, Clara Galamba, João Marcelo Casado, Luiza Severo e Maria Lúcia Fragoso.
 
 ---
 
