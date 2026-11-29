@@ -17,6 +17,7 @@ Quando a partida acaba, self.resultado vira uma destas palavras
     "captura"        -> o tubarão pegou
     "derrota_tempo"  -> o tempo acabou (ou a pista acabou) sem cumprir a meta
 """
+import pygame
 
 from config import *
 from jogador import Jogador
@@ -27,19 +28,19 @@ from hud import HUD, Cronometro
 
 class Partida:
     def __init__(self):
-        # TODO(Bia H): criar cada parte: Jogador(), Tubarao(), Fase(),
-        #      Cronometro(TEMPO_LIMITE) e HUD().
-        self.jogador = None
-        self.tubarao = None
-        self.fase = None
-        self.cronometro = None
-        self.hud = None
+        self.jogador = Jogador()
+        self.tubarao = Tubarao()
+        self.fase = Fase()
+        self.cronometro = Cronometro(TEMPO_LIMITE)
+        self.hud = HUD()
 
-        # Quantos itens de cada tipo foram coletados (exigência da disciplina!)
+        # Quantos itens de cada tipo foram coletados
         self.contagem = {"lata": 0, "saco": 0, "garrafa": 0}
         self.pontos = 0
         self.batidas_em_boia = 0
-        self.resultado = None   # None enquanto a partida está rolando
+        # None enquanto a partida está rolando
+        self.resultado = None
+        self.pausado = False   
 
     # ------------------------------------------------------------------
     def lidar_evento(self, evento):
