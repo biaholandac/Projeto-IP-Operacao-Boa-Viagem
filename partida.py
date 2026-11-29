@@ -1,7 +1,7 @@
 """
 partida.py — UMA PARTIDA (do começo da fase até vencer ou perder)
 ===================================================================
-Dono: Bia H
+Dona: Bia H
 
 A Partida é a "cola" que junta tudo durante o jogo:
     jogador + tubarão + fase (itens e obstáculos) + cronômetro + HUD
@@ -44,20 +44,26 @@ class Partida:
 
     # ------------------------------------------------------------------
     def lidar_evento(self, evento):
-        """Recebe uma tecla e repassa para o jogador."""
-        # TODO(Bia H)
-        # TODO(Bia H, extra): tecla P para PAUSAR.
-        pass
+        # Recebe uma tecla e repassa para o jogador (tecla P liga/desliga a pausa)
+        if evento.type == pygame.KEYDOWN and evento.key == pygame.K_p:
+            self.pausado = not self.pausado
+            return
+        if self.pausado:
+            return
+        
+        self.jogador.lidar_evento(evento)
 
     def atualizar(self, dt):
-        """Um quadro da partida.
+        #Um quadro da partida
+        if self.resultado is not None or self.pausado:
+            return
 
-        Deve: não fazer nada se a partida já acabou; senão, atualizar o
-        cronômetro, o jogador e o tubarão, e depois chamar
-        verificar_colisoes() e verificar_fim().
-        """
-        # TODO(Bia H)
-        pass
+        self.cronometro.atualizar(dt)
+        self.jogador.atualizar(dt)
+        self.tubarao.atualizar(dt, self.jogador)
+
+        self.verificar_colisoes()
+        self.verificar_fim()
 
     # ------------------------------------------------------------------
     # COLISÕES
@@ -77,17 +83,18 @@ class Partida:
 
     # Métodos chamados PELOS OBJETOS quando colidem -------------------
     def registrar_coleta(self, item):
-        """Chamado por um Coletavel. Deve somar 1 em self.contagem[item.tipo],
-        somar os pontos do item e afastar o tubarão (TUBARAO_AFASTA_COLETA)."""
-        # TODO(Bia H)
-        pass
+        #Esse método é chamado por um coletavel, ele deve somar 1 a contagem, somar os pontos do item e afastar o tubarão
+            
+        self.contagem[item.tipo] += 1
+        self.pontos += item.pontos
+        self.tubarao.afastar(TUBARAO_AFASTA_COLETA)
 
     def bater_em_boia(self):
-        """Chamado pela Boia. Deve contar a batida e aproximar o tubarão
-        (TUBARAO_APROXIMA_BOIA)."""
-        # TODO(Bia H)
+        #Chamado pela Boia. Deve contar a batida e aproximar o tubarão 
+
+        self.batidas_em_boia += 1
+        self.tubarao.aproximar(TUBARAO_APROXIMA_BOIA)
         # TODO(Bia H, extra): tremer a tela por um instante quando bater.
-        pass
 
     # ------------------------------------------------------------------
     # FIM DE JOGO
