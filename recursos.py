@@ -1,95 +1,115 @@
-"""
-recursos.py — CARREGA IMAGENS, SONS, MÚSICAS E FONTES
-=======================================================
-Dono: Clara
-
-Regra de ouro: SE UM ARQUIVO NÃO EXISTIR, O JOGO NÃO PODE QUEBRAR.
-Enquanto o João não entrega os sprites, carregar_imagem deve devolver None e
-o código desenha um retângulo colorido no lugar. Quando a imagem for colocada
-em assets/imagens/, ela deve aparecer sozinha, sem mudar código.
-
-Funções que os outros vão usar (não mude os nomes sem avisar o grupo!):
-    iniciar_audio()                      -> liga o som (ou segue mudo)
-    carregar_imagem("lata.png")          -> Surface ou None
-    tocar_som("coleta.wav")              -> toca um efeito (se existir)
-    tocar_musica("tensao.ogg")           -> troca a música de fundo (se existir)
-    parar_musica()
-    fonte(32)                            -> fonte de texto no tamanho 32
-    desenhar_sprite(tela, imagem, x, y, largura, altura, cor)
-        -> desenha a imagem (ou um retângulo da cor dada, se imagem for None)
-
-Dicas: os.path.exists(caminho) diz se um arquivo existe; try/except
-pygame.error evita que um arquivo estragado feche o jogo.
-"""
-
+#recursos 
 import os
 import pygame
 
-# Pasta "assets" ao lado deste arquivo (funciona em qualquer computador)
 PASTA_ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 PASTA_IMAGENS = os.path.join(PASTA_ASSETS, "imagens")
 PASTA_SONS = os.path.join(PASTA_ASSETS, "sons")
-
-# "Cache": dicionários para guardar o que já foi carregado, para não ler o
-# arquivo do disco de novo a cada quadro.
 _imagens = {}
 _sons = {}
 _fontes = {}
-_audio_ok = False       # vira True se o som ligar
-_musica_atual = None    # nome da música tocando agora
+_audio_ok = False
+_musica_atual = None 
 
+def carregar_imagem(nome) :
+  if nome in _imagens :
+    return _imagens[nome]
+  caminho = os.path.join(PASTA_IMAGENS, nome)
 
-def iniciar_audio():
-    """Liga o sistema de som (pygame.mixer.init()).
-    Se o computador não tiver som, avisa com print e o jogo segue mudo."""
-    # TODO(Clara)
+  if not os.path.exists(caminho) :
+    return None 
+
+  try :
+    imagem = pygame.image.load(caminho).convert_alpha()
+  except pygame.error :
+    return None 
+
+  _imagens[nome] = imagem
+  return imagem 
+
+def iniciar_audio() :
+  global _audio_ok
+  if not _audio_ok :
+    try :
+      pygame.mixer.init()
+      _audio_ok = True
+    except pygame.error :
+      _audio_ok = False 
+  return _audio_ok 
+
+def carregar_som(nome) :
+  if nome in _sons :
+    return _sons[nome]
+  if not _audio_ok :
+    return None
+  
+  caminho = os.path.join(PASTA_SONS, nome)
+
+  if not os.path.exists(caminho) :
+    return None 
+
+  try :
+    som = pygame.mixer.Sound(caminho)
+  except pygame.error :
+    return None 
+
+  _sons[nome] = som
+  return som
+
+def tocar_som(nome, volume=1.0) :
+  som = carregar_som(nome)
+  if som is not None :
+    som.set_volume(volume)  
+    som.play()
+
+def tocar_musica(nome, volume=0.5) :
+  global _musica_atual
+  if not _audio_ok :
+    return 
+  if _musica_atual == nome :
+    return 
+  caminho = os.path.join(PASTA_SONS, nome)
+  if not os.path.exists(caminho) :
+    return 
+  try :
+    pygame.mixer.music.load(caminho)
+    pygame.mixer.music.set_volume(volume)
+    pygame.mixer.music.play(-1)  
+    _musica_atual = nome
+  except pygame.error :
     pass
 
+def parar_musica() :
+  global _musica_atual
+  if not _audio_ok :
+    return 
+  pygame.mixer.music.stop()
+  _musica_atual = None
 
-def carregar_imagem(nome):
-    """Carrega assets/imagens/<nome>. Devolve None se o arquivo não existir."""
-    # TODO(Clara)
-    return None
+def fonte(tamanho) :
+  if tamanho in _fontes :
+    return _fontes[tamanho]
+  try :
+    fonte = pygame.font.Font(None, tamanho)
+  except pygame.error :
+    return None 
+  _fontes[tamanho] = fonte
+  return fonte
 
+def desenhar_texto(tela, texto, tamanho, cor, posicao) :
+  fonte_obj = fonte(tamanho)
+  if fonte_obj is None :
+    return 
+  texto_surface = fonte_obj.render(texto, True, cor)
+  tela.blit(texto_surface, posicao)
 
-def carregar_som(nome):
-    """Carrega assets/sons/<nome>. Devolve None se não existir ou se não houver som."""
-    # TODO(Clara)
-    return None
+def desenhar_sprite(tela, imagem, x, y, largura, altura, cor) :
+  retangulo = pygame.Rect(0, 0, largura, altura)
+  retangulo.midbottom = (x, y) #midbottom é o ponto central da parte inferior do retângulo
+  if imagem is not None :
+    imagem_redimensionada = pygame.transform.scale(imagem, (largura, altura)) #deixa no formato correto
+    tela.blit(imagem_redimensionada, retangulo) #desenha a imagem na tela
+  else :
+    pygame.draw.rect(tela, cor, retangulo) 
 
-
-def tocar_som(nome, volume=1.0):
-    """Toca um efeito sonoro curto (coleta, batida, mergulho...)."""
-    # TODO(Clara)
-    pass
-
-
-def tocar_musica(nome, volume=0.5):
-    """Toca uma música de fundo repetindo. Se já for a música atual, não faz nada
-    (ela é chamada 60x por segundo!)."""
-    # TODO(Clara)
-    pass
-
-
-def parar_musica():
-    """Para a música de fundo."""
-    # TODO(Clara)
-    pass
-
-
-def fonte(tamanho):
-    """Devolve uma fonte de texto. pygame.font.Font(None, tamanho) é a padrão."""
-    # TODO(Clara)
-    return None
-
-
-def desenhar_sprite(tela, imagem, x, y, largura, altura, cor):
-    """Desenha um objeto com a BASE no ponto (x, y) e o centro em x.
-
-    - Se 'imagem' existir: estica a imagem para (largura, altura) e desenha.
-    - Se for None: desenha um retângulo da 'cor' (provisório).
-    Deve devolver o retângulo (pygame.Rect) ocupado na tela.
-    Dica: um pygame.Rect tem o atributo midbottom (meio da base).
-    """
-    # TODO(Clara)
-    return None
+  return retangulo
