@@ -152,10 +152,10 @@ def test_cronometro_texto():
 
 
 def test_perspectiva_jogador_na_altura_certa():
-    pendente("Lucia: escrever perspectiva.projetar")
-    # from perspectiva import projetar
-    # x, y, s = projetar(FAIXA_MEIO, 0)
-    # assert (x, y, s) == (CENTRO_X, JOGADOR_Y, 1.0)
+    # Quando um objeto está na faixa do meio e bem na linha do jogador (z = 0), a sua função projetar precisa devolver o centro horizontal, a altura do jogador e escala 1.0
+    from perspectiva import projetar
+    x, y, s = projetar(FAIXA_MEIO, 0)
+    assert (x, y, s) == (CENTRO_X, JOGADOR_Y, 1.0)
 
 
 def test_tubarao_aproxima_e_afasta():
