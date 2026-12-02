@@ -5,6 +5,8 @@ import pygame
 PASTA_ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 PASTA_IMAGENS = os.path.join(PASTA_ASSETS, "imagens")
 PASTA_SONS = os.path.join(PASTA_ASSETS, "sons")
+PASTA_FONTES = os.path.join(PASTA_ASSETS, "fontes")
+ARQUIVO_FONTE = os.path.join(PASTA_FONTES, "fonte.ttf")
 _imagens = {}
 _sons = {}
 _fontes = {}
@@ -90,7 +92,10 @@ def fonte(tamanho) :
   if tamanho in _fontes :
     return _fontes[tamanho]
   try :
-    fonte = pygame.font.Font(None, tamanho)
+        if os.path.exists(ARQUIVO_FONTE):
+          fonte = pygame.font.Font(ARQUIVO_FONTE, tamanho)
+        else:
+          fonte = pygame.font.Font(None, tamanho)
   except pygame.error :
     return None 
   _fontes[tamanho] = fonte
