@@ -3,7 +3,7 @@ partida.py — UMA PARTIDA (do começo da fase até vencer ou perder)
 ===================================================================
 Dona: Bia H
 
-A Partida é a "cola" que junta tudo durante o jogo:
+A Partida é o que junta tudo durante o jogo:
     jogador + tubarão + fase (itens e obstáculos) + cronômetro + HUD
 
 A cada quadro, a tela de jogo (telas.py) chama:
@@ -18,6 +18,7 @@ Quando a partida acaba, self.resultado vira uma destas palavras
     "derrota_tempo"  -> o tempo acabou (ou a pista acabou) sem cumprir a meta
 """
 import pygame
+import random
 
 from config import *
 from jogador import Jogador
@@ -40,9 +41,11 @@ class Partida:
         self.batidas_em_boia = 0
         # None enquanto a partida está rolando
         self.resultado = None
-        self.pausado = False   
+        self.pausado = False 
+        self.tremor = 0  
 
     # ------------------------------------------------------------------
+   
     def lidar_evento(self, evento):
         # Recebe uma tecla e repassa para o jogador (tecla P liga/desliga a pausa)
         if evento.type == pygame.KEYDOWN and evento.key == pygame.K_p:
@@ -62,24 +65,26 @@ class Partida:
         self.jogador.atualizar(dt)
         self.tubarao.atualizar(dt, self.jogador)
 
+        if self.tremor > 0:
+            self.tremor = max(0, self.tremor - dt)
+
         self.verificar_colisoes()
         self.verificar_fim()
 
     # ------------------------------------------------------------------
     # COLISÕES
     # ------------------------------------------------------------------
+    
     def verificar_colisoes(self):
-        """Confere se o jogador encostou em algum objeto do mar.
-
-        Encostar = mesma faixa E distância bem pequena (ALCANCE_COLISAO).
-        A distância de um objeto até o jogador é obj.metro - jogador.metros.
-        Ignore objetos com obj.ativo == False.
-
-        Não importa se é lata, boia ou piche: chame obj.ao_colidir(self) e o
-        PRÓPRIO objeto decide o que fazer. Isso é POLIMORFISMO.
-        """
-        # TODO(Bia H)
-        pass
+        #vê se o jogador encostou em alguma coisa no mar
+      
+        # o obj é que "decide" oq acontece qnd colide
+        for obj in self.fase.objetos:
+            if not obj.ativo:
+                continue
+            distancia = obj.metro - self.jogador.metros
+            if obj.faixa == self.jogador.faixa and abs(distancia) <= ALCANCE_COLISAO:
+                obj.ao_colidir(self)
 
     # Métodos chamados PELOS OBJETOS quando colidem -------------------
     def registrar_coleta(self, item):
@@ -94,31 +99,41 @@ class Partida:
 
         self.batidas_em_boia += 1
         self.tubarao.aproximar(TUBARAO_APROXIMA_BOIA)
-        # TODO(Bia H, extra): tremer a tela por um instante quando bater.
-
+        self.tremor = 0.3
     # ------------------------------------------------------------------
     # FIM DE JOGO
     # ------------------------------------------------------------------
+    
     def meta_cumprida(self):
-        """True se já coletou META_LATAS latas e META_SACOS sacos."""
-        # TODO(Bia H)
-        return False
+        #cumprida se já coletou as latas e sacos
+        return self.contagem['lata'] >= META_LATAS and self.contagem['saco'] >= META_SACOS
 
     def verificar_fim(self):
-        """Decide se a partida acabou e preenche self.resultado.
+        #vê se a partida acabou e preenche self.resultado
 
-        A ordem importa:
-            1. o tubarão pegou?            -> "captura"
-            2. a meta foi cumprida?        -> "vitoria" (+ bônus pelo tempo que sobrou)
-            3. o tempo ou a pista acabou?  -> "derrota_tempo"
-        """
-        # TODO(Bia H)
-        pass
+        #tubarão pegou -> foi captura
+        if self.tubarao.pegou_jogador():
+            self.resultado = 'captura'
+        #cumpriu a meta de pontos -> vitória
+        elif self.meta_cumprida():
+            self.pontos += int(self.cronometro.restante) * PONTOS_BONUS_POR_SEGUNDO
+            self.resultado = 'vitoria'
+        #acabou o tempo -> derrota por tempo
+        elif self.cronometro.acabou() or self.fase.chegou_ao_fim(self.jogador.metros):
+            self.resultado = 'derrota_tempo'
 
     # ------------------------------------------------------------------
     def desenhar(self, tela):
-        """Desenha tudo, nesta ordem (o que vem depois fica por cima):
-        mar -> objetos (do mais longe para o mais perto) -> tubarão -> jogador -> HUD
-        """
-        # TODO(Bia H)
-        pass
+        #desenha as coisas nessa ordem mar -> obj(mais longe p mais perto) -> tubarao -> jogador -> HUD
+        
+        metros = self.jogador.metros
+        self.fase.desenhar_mar(tela, metros)
+        self.fase.desenhar_objetos(tela, metros)
+        self.tubarao.desenhar(tela)
+        self.jogador.desenhar(tela)
+        self.hud.desenhar(tela, self)
+
+        if self.tremor > 0:
+            dx = random.randint(-6, 6)
+            dy = random.randint(-4, 4)
+            tela.scroll(dx, dy)

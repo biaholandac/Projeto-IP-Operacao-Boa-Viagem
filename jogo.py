@@ -1,7 +1,7 @@
 """
 jogo.py — O "MOTOR": abre a janela, roda o loop e troca de tela
 =================================================================
-Dono: Bia H
+Dona: Bia H
 
 O LOOP DO JOGO (o coração de qualquer jogo):
 
@@ -18,9 +18,6 @@ computadores rápidos e lentos.
 ESTADOS: o jogo está sempre em UMA tela (menu, intro, jogando, vitoria,
 captura, derrota_tempo). O nome da tela atual fica em self.estado.
 
-O QUE JÁ EXISTE: só o loop mínimo, que abre uma janela azul vazia e fecha
-quando você clica no X. Serve para testar se o pygame funciona.
-O resto é com o grupo (procure os TODO).
 """
 
 import pygame
@@ -40,7 +37,7 @@ class Jogo:
         self.relogio = pygame.time.Clock()
         self.rodando = True
 
-        # TODO(Bia H): ligar o som com recursos.iniciar_audio() (função da Clara).
+        recursos.iniciar_audio()
 
         # A partida atual (deve ser recriada a cada "jogar de novo")
         self.partida = None

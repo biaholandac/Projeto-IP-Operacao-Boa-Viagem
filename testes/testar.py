@@ -1,7 +1,7 @@
 """
 testes/testar.py — TESTES AUTOMÁTICOS
 =======================================
-Dono: TODOS (rode antes de cada commit!)
+Dono: TODOS (é pra antes de cada commit!)
 
 Como rodar (na pasta principal do projeto):
 
@@ -180,13 +180,12 @@ def test_mergulhar_passa_por_baixo_da_boia():
 
 
 def test_meta_cumprida_vence():
-    pendente("Bia H: escrever Partida.verificar_fim")
-    # from partida import Partida
-    # p = Partida()
-    # p.contagem["lata"] = META_LATAS
-    # p.contagem["saco"] = META_SACOS
-    # p.atualizar(DT)
-    # assert p.resultado == "vitoria"
+    from partida import Partida
+    p = Partida()
+    p.contagem["lata"] = META_LATAS
+    p.contagem["saco"] = META_SACOS
+    p.atualizar(DT)
+    assert p.resultado == "vitoria"
 
 
 # ----------------------------------------------------------------------
