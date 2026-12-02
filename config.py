@@ -67,6 +67,10 @@ DURACAO_MERGULHO = 0.8
 ESPERA_MERGULHO = 0.4
 # (faixas por segundo) usado na animação de troca
 VELOCIDADE_TROCA_FAIXA = 10.0  
+# (pixels) quanto o jogador sobe e desce na água
+BALANCO_AMPLITUDE = 3.0   
+# quão rápido ele balança (ligado aos metros andados)
+BALANCO_VELOCIDADE = 0.8  
 
 # TUBARÃO
 

@@ -1,20 +1,6 @@
 """
-jogador.py — A PERSONAGEM QUE O USUÁRIO CONTROLA
-==================================================
-Dono: Bia N
-
-O jogador anda sempre para frente (sozinho) e o usuário só escolhe:
-    - trocar de faixa:  setas ESQUERDA / DIREITA (ou A / D)
-    - mergulhar:        seta PARA BAIXO ou ESPAÇO (ou S) -> passa por baixo da boia
-
-Atributos e métodos que OUTRAS partes do jogo vão usar (não mude os nomes
-sem avisar o grupo!):
-    self.faixa         -> 0, 1 ou 2 (usado nas colisões)
-    self.metros        -> quantos metros já andou desde o começo da fase
-    self.mergulhando   -> True enquanto está debaixo d'água (a boia confere isso)
-    velocidade()       -> metros por segundo agora (o tubarão usa isso)
-    ativar_turbo()     -> chamado pela Garrafa de vidro
-    ativar_lentidao()  -> chamado pelo Piche
+fase.py — MONTA A FASE E DESENHA O MAR
+Aluna: Beatriz Novo
 """
 
 import pygame
@@ -26,106 +12,100 @@ import recursos
 
 class Jogador:
     def __init__(self):
-        # TODO(Bia N): dar os valores iniciais certos (veja config.py).
-        self.faixa = 0                # faixa "de verdade" (deve começar no meio)
-        self.posicao_visual = 0.0     # faixa usada só para DESENHAR (pode ser 1.4, 1.7...)
-        self.metros = 0.0             # distância percorrida na fase
+        self.faixa = FAIXA_MEIO
+        self.posicao_visual = float(self.faixa)
+        self.metros = 0.0
 
-        # Mergulho
+        #mergulho
         self.mergulhando = False
-        self.tempo_mergulho = 0.0     # quanto tempo de mergulho ainda falta
-        self.espera_mergulho = 0.0    # quanto tempo até poder mergulhar de novo
+        self.tempo_mergulho = 0.0
+        self.espera_mergulho = 0.0
 
-        # Efeitos (contagem regressiva em segundos; 0 = desligado)
+        #efeitos
         self.tempo_turbo = 0.0
         self.tempo_lentidao = 0.0
 
-        # Imagens: carregar "jogador.png" e "jogador_mergulho.png" com recursos.py
-        self.imagem = None
-        self.imagem_mergulho = None
-        # TODO(Bia N): carregar as imagens com recursos.carregar_imagem(...)
+        #imgs
+        self.imagem = recursos.carregar_imagem("jogador.png")
+        self.imagem_mergulho = recursos.carregar_imagem("jogador_mergulho.png")
 
-    # ------------------------------------------------------------------
     # CONTROLES
-    # ------------------------------------------------------------------
-    def lidar_evento(self, evento):
-        """Recebe um evento do pygame e reage às teclas.
 
-        Só interessa evento.type == pygame.KEYDOWN (tecla apertada).
-        Esquerda/A -> mover_esquerda(); Direita/D -> mover_direita();
-        Baixo/S/Espaço -> mergulhar().
-        """
-        # TODO(Bia N)
-        pass
+    def lidar_evento(self, evento):
+        if evento.type != pygame.KEYDOWN:
+            return
+        if evento.key in (pygame.K_LEFT, pygame.K_a):
+            self.mover_direita()
+        elif evento.key in (pygame.K_down, pygame.K_s, pygame.K_SPACE):
+            self.mergulhar()
 
     def mover_esquerda(self):
-        """Vai uma faixa para a esquerda, sem sair da pista (mínimo: FAIXA_ESQUERDA)."""
-        # TODO(Bia N)
-        pass
+        if self.faixa > FAIXA_ESQUERDA:
+            self.faixa -= 1
 
     def mover_direita(self):
-        """Vai uma faixa para a direita, sem sair da pista (máximo: FAIXA_DIREITA)."""
-        # TODO(Bia N)
-        pass
+        if self.faixa < FAIXA_DIREITA:
+            self.faixa += 1
 
     def mergulhar(self):
-        """Começa um mergulho de DURACAO_MERGULHO segundos.
+        if self.mergulhando or self.espera_mergulho > 0:
+            return
+        self.mergulhando = True
+        self.tempo_mergulho = DURACAO_MERGULHO
+        recursos.tocar_som("mergulho.wav")
 
-        Não deixa mergulhar se já estiver mergulhando ou se ainda estiver na
-        espera (ESPERA_MERGULHO). Pode tocar o som "mergulho.wav".
-        """
-        # TODO(Bia N)
-        pass
-
-    # ------------------------------------------------------------------
     # EFEITOS (chamados pelos itens)
-    # ------------------------------------------------------------------
+   
     def ativar_turbo(self):
-        """Liga o turbo por DURACAO_TURBO segundos (garrafa de vidro)."""
-        # TODO(Bia N)
-        # Decidir com o grupo: o turbo cancela a lentidão do piche?
-        pass
+        self.tempo_turbo = DURACAO_TURBO
+        self.tempo_lentidao = 0.0
 
     def ativar_lentidao(self):
-        """Liga a lentidão por DURACAO_LENTIDAO segundos (piche)."""
-        # TODO(Bia N)
-        pass
+        self.tempo_lentidao = DURACAO_LENTIDAO
 
     def tem_turbo(self):
-        """True se o turbo ainda está ligado."""
-        # TODO(Bia N)
-        return False
+        return self.tempo_turbo > 0
 
     def tem_lentidao(self):
-        """True se a lentidão ainda está ligada."""
-        # TODO(Bia N)
-        return False
+        return self.tempo_lentidao > 0
 
     def velocidade(self):
-        """Velocidade atual em metros por segundo.
+        v = VELOCIDADE_NORMAL
+        if self.tem_turbo():
+            v *= MULTIPLICADOR_TURBO
+        if self.tem_lentidao():
+            v *= MULTIPLICADOR_LENTIDAO
+        return v
 
-        Parte de VELOCIDADE_NORMAL e multiplica por MULTIPLICADOR_TURBO e/ou
-        MULTIPLICADOR_LENTIDAO, se esses efeitos estiverem ligados.
-        """
-        # TODO(Bia N)
-        return 0.0
-
-    # ------------------------------------------------------------------
-    # ATUALIZAR (chamado 60x por segundo; dt = segundos desde o último quadro)
-    # ------------------------------------------------------------------
+    # ATUALIZAR (chamado 60x por segundo) (dt = segundos desde o último quadro)
+    
     def atualizar(self, dt):
-        """Um quadro do jogador. Deve:
-            1. andar para frente (metros += velocidade * dt)
-            2. diminuir os tempos de turbo e lentidão (sem ficar negativo)
-            3. contar o tempo do mergulho e terminar o mergulho quando acabar
-            4. atualizar a posicao_visual (extra: troca de faixa suave)
-        """
-        # TODO(Bia N)
-        pass
+        #1- andar p frente
+        self.metros += self.velociade() * dt
 
-    # ------------------------------------------------------------------
+        #2- tempo efeitos
+        self.tempo_turbo = max(0.0, self.tempo_turbo - dt)
+        self.tempo_lentidao = max(0.0, self.tempo_lentidao - dt)
+
+        #3- mergulho
+        if self.mergulhando:
+            self.tempo_mergulho -= dt
+            if self.tempo_mergulho <= 0:
+                self,self.mergulhando = False
+                self.espera_mergulho = ESPERA_MERGULHO
+        
+        else:
+            self.espera_mergulho = max(0.0, self.espera_mergulho - dt)
+
+        #4- posicao visual (anda um pco por frame ate alcancar a faixa)
+        passo = VELOCIDADE_TROCA_FAIXA * dt
+        if self.posicao_visual < self.faixa:
+            self.posicao_visual = min(self.faixa, self.posicao_visual + passo)
+        elif self.posicao_visual > self.faixa:
+            self.posicao_visual = max(self.faixa, self.posicao_visual - passo)
+
     # DESENHAR
-    # ------------------------------------------------------------------
+   
     def desenhar(self, tela):
         """Desenha o jogador perto da câmera (z = 0) na faixa posicao_visual.
 
