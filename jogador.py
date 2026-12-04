@@ -1,5 +1,5 @@
 """
-fase.py — MONTA A FASE E DESENHA O MAR
+jogador.py — A PERSONAGEM QUE O USUÁRIO CONTROLA
 Aluna: Beatriz Novo
 """
 

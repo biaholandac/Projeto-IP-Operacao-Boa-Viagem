@@ -62,7 +62,7 @@ def tecla(codigo):
 
 
 # ----------------------------------------------------------------------
-# ESTRUTURA (já passam: conferem que os arquivos e as classes existem)
+# ESTRUTURA 
 # ----------------------------------------------------------------------
 def test_todos_os_arquivos_importam():
     # Se algum arquivo tiver erro de digitação, o import lá em cima já quebra.
@@ -124,7 +124,6 @@ def test_fase_tem_itens_suficientes():
 
 
 # ----------------------------------------------------------------------
-# EXEMPLOS DE TESTES PARA QUANDO O CÓDIGO EXISTIR
 # Cada dono troca o pendente(...) pelo teste de verdade. O comentário
 # mostra uma ideia de como ficaria.
 # ----------------------------------------------------------------------
@@ -212,3 +211,30 @@ def rodar_todos():
 
 if __name__ == "__main__":
     rodar_todos()
+
+def test_balanco_fica_entre_menos_1_e_1():
+    j = Jogador()
+    for metros in range(0, 100):
+        j.metros = metros
+        assert -1.0 <= j._balanco() <= 1.0
+
+def test_hud_desenha_sem_erro_mesmo_sem_icones():
+    p = Partida()
+    tela = pygame.Surface((LARGURA, ALTURA))
+    p.hud.desenhar(tela, p)              
+    p.hud.icone_lata = None
+    p.hud.icone_saco = None
+    p.hud.desenhar(tela, p)
+
+def test_linha_de_chegada_desenha_sem_erro():
+    tela = pygame.Surface((LARGURA, ALTURA))
+    fase = Fase()
+    for metros in (0, fase.comprimento - 60, fase.comprimento - 1, fase.comprimento):
+        fase.desenhar_mar(tela, metros)   
+
+def test_hud_barra_do_tubarao_aguenta_distancias_extremas():
+    p = Partida()
+    tela = pygame.Surface((LARGURA, ALTURA))
+    for distancia in (0.0, TUBARAO_DISTANCIA_PERIGO, TUBARAO_DISTANCIA_MAXIMA):
+        p.tubarao.distancia = distancia
+        p.hud.desenhar(tela, p)           

@@ -115,3 +115,12 @@ AZUL_MAR = (30, 110, 170)
 AZUL_MAR_FUNDO = (15, 60, 110)
 AZUL_ESCURO = (10, 30, 60)
 AREIA = (230, 210, 160)
+
+#HUD
+
+#lado dos icones de lata e saco (px)
+ICONE_TAMANHO = 28
+#largura da barra de perigo (px)
+BARRA_TUBARAO_LARGURA = 200
+#altura da barra de perigo (px)
+BARRA_TUBARAO_ALTURA = 14
