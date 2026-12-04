@@ -29,6 +29,10 @@ class Jogador:
         self.imagem = recursos.carregar_imagem("jogador.png")
         self.imagem_mergulho = recursos.carregar_imagem("jogador_mergulho.png")
 
+    def _balanco(self):
+        ciclo = (self.metros * BALANCO_VELOCIDADE) % 2   # repete: 0 ... 2, 0 ... 2
+        return abs(ciclo - 1) * 2 - 1                    # vira: 1 ... -1 ... 1
+
     # CONTROLES
 
     def lidar_evento(self, evento):
@@ -107,11 +111,44 @@ class Jogador:
     # DESENHAR
    
     def desenhar(self, tela):
-        """Desenha o jogador perto da câmera (z = 0) na faixa posicao_visual.
+        x, y, s = projetar(self.posicao_visual, 0)
+        x, y, s = projetar(self.posicao_visual, 0)
+        y += self._balanco() * BALANCO_AMPLITUDE * s
 
-        Dica: x, y, s = projetar(self.posicao_visual, 0) dá a posição na tela.
-        Enquanto não tiver imagem, um retângulo serve. Mergulhando, desenhe
-        algo diferente (sombra, bolhas...).
-        """
-        # TODO(Bia N)
-        pass
+        if self.mergulhando:
+            self._desenhar_mergulho(tela, x, y, s)
+            return
+
+        if self.tem_turbo():
+            self._desenhar_espuma(tela, x, y, s)
+
+        recursos.desenhar_sprite(tela, None, x, y, 90 * s, 18 * s, LARANJA)
+        recursos.desenhar_sprite(tela, self.imagem, x, y - 10 * s, 44 * s, 70 * s, AMARELO)
+
+        if self.tem_lentidao():
+            self._desenhar_mancha(tela, x, y, s)
+
+    def _desenhar_mergulho(self, tela, x, y, s):
+        if self.imagem_mergulho is not None:
+            recursos.desenhar_sprite(tela, self.imagem_mergulho, x, y - 8 * s,
+                                     70 * s, 40 * s, AZUL_MAR_FUNDO)
+            return
+        
+        sombra = pygame.Rect(0, 0, int(70 * s), int(24 * s))
+        sombra.center = (int(x), int(y - 8 * s))
+        pygame.draw.ellipse(tela, AZUL_MAR_FUNDO, sombra)
+
+        for i in range(3):
+            pygame.draw.circle(tela, BRANCO, (int(x - 15 + i * 15), int(y - 30 - i * 8)), 4, 1)
+
+    def _desenhar_espuma(self, tela, x, y, s):
+        for i in range(4):
+            raio = max(2, int((9 - i * 2) * s))
+            y_espuma = int(y + (6 + i * 9) * s)
+            for lado in (-1, 1):
+                pygame.draw.circle(tela, BRANCO, (int(x + lado * 30 * s), y_espuma), raio)
+
+    def _desenhar_mancha(self, tela, x, y, s):
+        mancha = pygame.Rect(0, 0, int(60 * s), int(22 * s))
+        mancha.center = (int(x), int(y - 30 * s))
+        pygame.draw.ellipse(tela, PRETO, mancha)
