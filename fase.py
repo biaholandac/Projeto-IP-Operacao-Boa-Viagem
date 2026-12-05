@@ -52,7 +52,7 @@ class Fase:
     #obj visiveis
 
     # 1° pegar dist 
-    def pegar_z(par):
+    def pegar_z(self, par):
         return par[1]
 
     #2° filtrar por dist
@@ -93,8 +93,8 @@ class Fase:
 
         #divisoria faixas
         for divisoria in (0.5, 1.5):
-            x_perto, y_perto = projetar(divisoria, -5)
-            x_longe, y_longe = projetar(divisoria, DISTANCIA_VISIVEL)
+            x_perto, y_perto, _ = projetar(divisoria, -5)
+            x_longe, y_longe, _ = projetar(divisoria, DISTANCIA_VISIVEL)
 
             pygame.draw.line(tela, BRANCO, (x_perto, y_perto), (x_longe, y_longe), 2)
 
@@ -103,7 +103,23 @@ class Fase:
         if -2.0 <z_chegada <DISTANCIA_VISIVEL:
             self.desenhar_linha_chegada(tela, z_chegada)
 
-        # TODO(Lucia): orla de Boa Viagem no horizonte (combinar o nome da função)
+    def desenhar_linha_chegada(self, tela, z):
+        # cantos da pista na parte de perto da linha
+        x_esq, y_perto, _ = projetar(-0.5, z)
+        x_dir, _, _ = projetar(2.5, z)
+        # parte de longe da linha (a linha tem uma "profundidade")
+        _, y_longe, _ = projetar(FAIXA_MEIO, z + LARGURA_LINHA_CHEGADA)
+
+        largura_quadrado = (x_dir - x_esq) / COLUNAS_LINHA_CHEGADA
+        altura = y_perto - y_longe
+        
+        for i in range(COLUNAS_LINHA_CHEGADA):
+            if i % 2 == 0:
+                cor = BRANCO
+            else:
+                cor = PRETO
+            x = x_esq + i * largura_quadrado
+            pygame.draw.rect(tela, cor, (int(x), int(y_longe), int(largura_quadrado) + 1, int(altura) + 1))
 
     #desenhar obj
 

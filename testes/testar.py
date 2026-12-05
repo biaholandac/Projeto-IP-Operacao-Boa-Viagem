@@ -1,6 +1,6 @@
 """
 testes/testar.py — TESTES AUTOMÁTICOS
-=======================================
+
 Dono: TODOS (é pra antes de cada commit!)
 
 Como rodar (na pasta principal do projeto):
@@ -60,10 +60,8 @@ def tecla(codigo):
     """Cria um evento falso de 'tecla apertada' (útil para testar o jogador)."""
     return pygame.event.Event(pygame.KEYDOWN, key=codigo)
 
-
-# ----------------------------------------------------------------------
 # ESTRUTURA 
-# ----------------------------------------------------------------------
+
 def test_todos_os_arquivos_importam():
     # Se algum arquivo tiver erro de digitação, o import lá em cima já quebra.
     import main, jogo, partida, fase, hud, tubarao, recursos, perspectiva  # noqa: F401
@@ -94,9 +92,8 @@ def test_config_valores_que_fazem_sentido():
     assert HORIZONTE_Y < JOGADOR_Y < ALTURA, "o horizonte fica acima do jogador"
 
 
-# ----------------------------------------------------------------------
-# FASE (para o João conferir o mapa)
-# ----------------------------------------------------------------------
+# FASE (para João conferir o mapa)
+
 def todas_as_posicoes():
     return (fase_dados.LATAS + fase_dados.SACOS + fase_dados.GARRAFAS +
             fase_dados.BOIAS + fase_dados.PICHES)
@@ -123,31 +120,32 @@ def test_fase_tem_itens_suficientes():
     assert len(fase_dados.SACOS) >= META_SACOS, "Menos sacos na fase do que a meta!"
 
 
-# ----------------------------------------------------------------------
 # Cada dono troca o pendente(...) pelo teste de verdade. O comentário
 # mostra uma ideia de como ficaria.
-# ----------------------------------------------------------------------
+
 def test_jogador_troca_de_faixa_sem_sair_da_pista():
-    pendente("Bia N: escrever Jogador.mover_esquerda/mover_direita")
-    # j = Jogador()
-    # for _ in range(3):
-    #     j.lidar_evento(tecla(pygame.K_LEFT))
-    # assert j.faixa == FAIXA_ESQUERDA, "Não pode passar da faixa da esquerda"
+    j = Jogador()
+    for _ in range(3):
+        j.lidar_evento(tecla(pygame.K_LEFT))
+    assert j.faixa == FAIXA_ESQUERDA, "Não pode passar da faixa da esquerda"
+    for _ in range(3):
+        j.lidar_evento(tecla(pygame.K_RIGHT))
+    assert j.faixa == FAIXA_DIREITA, "Não pode passar da faixa da direita"
 
 
 def test_jogador_anda_para_frente():
-    pendente("Bia N: escrever Jogador.atualizar e velocidade")
-    # j = Jogador()
-    # for _ in range(FPS):      # 1 segundo
-    #     j.atualizar(DT)
-    # assert abs(j.metros - VELOCIDADE_NORMAL) < 0.5
+    j = Jogador()
+    for _ in range(FPS):      # 1 segundo de jogo
+        j.atualizar(DT)
+    assert abs(j.metros - VELOCIDADE_NORMAL) < 0.5
 
 
 def test_cronometro_texto():
-    pendente("Bia N: escrever Cronometro")
-    # from hud import Cronometro
-    # c = Cronometro(120)
-    # assert c.texto() == "2:00"
+    from hud import Cronometro
+    c = Cronometro(120)
+    assert c.texto() == "2:00"
+    c.atualizar(30)
+    assert c.texto() == "1:30"
 
 
 def test_perspectiva_jogador_na_altura_certa():
@@ -175,7 +173,11 @@ def test_coletar_lata_conta_na_partida():
 
 
 def test_mergulhar_passa_por_baixo_da_boia():
-    pendente("Lucia + Bia N: escrever Boia.ao_colidir e Jogador.mergulhar")
+    from partida import Partida
+    p = Partida()
+    p.jogador.mergulhar()
+    Boia(FAIXA_MEIO, 10).ao_colidir(p)
+    assert p.batidas_em_boia == 0, "Mergulhando, não pode bater na boia"
 
 
 def test_meta_cumprida_vence():

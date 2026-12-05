@@ -39,8 +39,10 @@ class Jogador:
         if evento.type != pygame.KEYDOWN:
             return
         if evento.key in (pygame.K_LEFT, pygame.K_a):
+            self.mover_esquerda()
+        elif evento.key in (pygame.K_RIGHT, pygame.K_d):
             self.mover_direita()
-        elif evento.key in (pygame.K_down, pygame.K_s, pygame.K_SPACE):
+        elif evento.key in (pygame.K_DOWN, pygame.K_s, pygame.K_SPACE):
             self.mergulhar()
 
     def mover_esquerda(self):
@@ -85,7 +87,7 @@ class Jogador:
     
     def atualizar(self, dt):
         #1- andar p frente
-        self.metros += self.velociade() * dt
+        self.metros += self.velocidade() * dt
 
         #2- tempo efeitos
         self.tempo_turbo = max(0.0, self.tempo_turbo - dt)
@@ -95,7 +97,7 @@ class Jogador:
         if self.mergulhando:
             self.tempo_mergulho -= dt
             if self.tempo_mergulho <= 0:
-                self,self.mergulhando = False
+                self.mergulhando = False
                 self.espera_mergulho = ESPERA_MERGULHO
         
         else:
