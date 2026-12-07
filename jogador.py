@@ -28,6 +28,7 @@ class Jogador:
         #imgs
         self.imagem = recursos.carregar_imagem("jogador.png")
         self.imagem_mergulho = recursos.carregar_imagem("jogador_mergulho.png")
+        self.imagem_prancha = recursos.carregar_imagem("prancha.png")
 
     def _balanco(self):
         ciclo = (self.metros * BALANCO_VELOCIDADE) % 2   # repete: 0 ... 2, 0 ... 2
@@ -124,7 +125,7 @@ class Jogador:
         if self.tem_turbo():
             self._desenhar_espuma(tela, x, y, s)
 
-        recursos.desenhar_sprite(tela, None, x, y, 90 * s, 18 * s, LARANJA)
+        recursos.desenhar_sprite(tela, self.imagem_prancha, x, y, 90 * s, 18 * s, LARANJA)
         recursos.desenhar_sprite(tela, self.imagem, x, y - 10 * s, 44 * s, 70 * s, AMARELO)
 
         if self.tem_lentidao():
