@@ -26,19 +26,63 @@ não existe, se algo ficou fora da pista ou se dois objetos ficaram grudados.
 # Comprimento total da pista, em metros. Chegar aqui sem a meta = fase falhou.
 COMPRIMENTO = 1500
 
-# TODO(João): preencher cada lista com pares (faixa, metro), separados por vírgula.
-# Exemplo de como fica:
-#     LATAS = [
-#         (0, 60),
-#         (2, 230),
-#     ]
+LATAS = [
+    (1, 70),
+    (2, 150),
+    (2, 305),
+    (2, 435),
+    (1, 585),
+    (0, 700),
+    (0, 885),
+    (1, 975),
+    (1, 1125),
+    (2, 1245),
+    (0, 1320),
+]
 
-LATAS = []
+SACOS = [
+    (0, 110),
+    (1, 235),
+    (0, 350),
+    (0, 505),
+    (2, 645),
+    (1, 775),
+    (2, 900),
+    (2, 1055),
+    (0, 1185),
+    (1, 1305),
+    (2, 1385),
+]
 
-SACOS = []
+GARRAFAS = [
+    (0, 265),
+    (2, 760),
+    (0, 1035),
+    (1, 1260),
+]   # turbo
 
-GARRAFAS = []   # turbo
+BOIAS = [
+    (1, 190),
+    (2, 390),
+    (1, 540),
+    (2, 600),
+    (1, 730),
+    (0, 840),
+    (1, 930),
+    (2, 1010),
+    (1, 1080),
+    (0, 1140),
+    (2, 1200),
+    (0, 1275),
+    (2, 1340),
+]
 
-BOIAS = []
-
-PICHES = []     # lentidão
+PICHES = [
+    (0, 220),
+    (1, 470),
+    (0, 660),
+    (2, 815),
+    (0, 990),
+    (2, 1110),
+    (1, 1215),
+]     # lentidão

@@ -83,6 +83,8 @@ class TelaVitoria(Tela):
             velocidade = random.randint(20, 50)
             self.peixes.append([x, y, velocidade])
         self.tubarao_x = -TUBARAO_CORPO_LARGURA
+        self.imagem_tubarao = recursos.carregar_imagem("tubarao_lado.png")
+        self.imagem_peixe = recursos.carregar_imagem("peixe.png")
 
     def lidar_evento(self, evento):
         if apertou(evento, pygame.K_RETURN):
@@ -101,7 +103,11 @@ class TelaVitoria(Tela):
     def desenhar(self, tela):
         desenhar_cenario(tela, self.tempo, sujo=False)
         for peixe in self.peixes:
-            pygame.draw.ellipse(tela, LARANJA, (peixe[0], peixe[1], VITORIA_PEIXE_LARGURA, VITORIA_PEIXE_ALTURA))
-        recursos.desenhar_sprite(tela, None, self.tubarao_x, VITORIA_Y_TUBARAO + TUBARAO_CORPO_ALTURA // 2, TUBARAO_CORPO_LARGURA, TUBARAO_CORPO_ALTURA, CINZA_ESCURO)
+            if self.imagem_peixe is not None:
+                imagem = pygame.transform.scale(self.imagem_peixe, (VITORIA_PEIXE_LARGURA, VITORIA_PEIXE_ALTURA))
+                tela.blit(imagem, (peixe[0], peixe[1]))
+            else:
+                pygame.draw.ellipse(tela, LARANJA, (peixe[0], peixe[1], VITORIA_PEIXE_LARGURA, VITORIA_PEIXE_ALTURA))
+        recursos.desenhar_sprite(tela, self.imagem_tubarao, self.tubarao_x, VITORIA_Y_TUBARAO + TUBARAO_CORPO_ALTURA // 2, TUBARAO_CORPO_LARGURA, TUBARAO_CORPO_ALTURA, CINZA_ESCURO)
         texto_com_sombra(tela, "O MAR ESTÁ LIMPO!", 60, 300, MAR, MAR_RASO, 4)
         texto_centralizado(tela, f"Pontos: {self.jogo.partida.pontos}", 32, 370, TINTA_NOITE)

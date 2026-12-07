@@ -9,8 +9,8 @@ class Tubarao:
         self.tempo_em_jogo = 0.0    
         self.x_tela = 0.0            
         #botar as imagens de cla 
-        self.imagem_corpo = None #aguardandooo
-        self.imagem_barbatana = None #aguardandooo
+        self.imagem_corpo = recursos.carregar_imagem("tubarao.png")
+        self.imagem_barbatana = recursos.carregar_imagem("barbatana.png")
        
     def esta_perto(self):
         # vai ser true se tiver chegando p usar na musiquinha e na barbabtana

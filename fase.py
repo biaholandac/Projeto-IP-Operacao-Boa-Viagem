@@ -6,6 +6,7 @@ Aluna: Beatriz Novo
 import pygame
 
 from config import *
+import recursos
 from perspectiva import projetar, esta_visivel
 from coletaveis import Lata, SacoPlastico, GarrafaVidro
 from obstaculos import Boia, Piche
@@ -76,8 +77,14 @@ class Fase:
   
     def desenhar_mar(self, tela, metros_jogador):
         #céu e mar
-        tela.fill(AZUL_CEU)
-        pygame.draw.rect(tela, AZUL_MAR, (0, HORIZONTE_Y, LARGURA, ALTURA - HORIZONTE_Y))
+        ceu = recursos.carregar_imagem("horizonte.png")
+        mar = recursos.carregar_imagem("mar.png")
+        if ceu is not None and mar is not None:
+            tela.blit(ceu, (0, 0))
+            tela.blit(mar, (0, HORIZONTE_Y))
+        else:
+            tela.fill(AZUL_CEU)
+            pygame.draw.rect(tela, AZUL_MAR, (0, HORIZONTE_Y, LARGURA, ALTURA - HORIZONTE_Y))
 
         #ondas
         espaco = 10
