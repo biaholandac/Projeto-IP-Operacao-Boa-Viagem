@@ -156,12 +156,17 @@ def test_perspectiva_jogador_na_altura_certa():
 
 
 def test_tubarao_aproxima_e_afasta():
-    pendente("Luiza: escrever Tubarao.aproximar/afastar")
-    # from tubarao import Tubarao
-    # t = Tubarao()
-    # antes = t.distancia
-    # t.aproximar(5)
-    # assert t.distancia == antes - 5
+    from tubarao import Tubarao
+    t = Tubarao()
+    antes = t.distancia
+    t.aproximar(5)
+    assert t.distancia == antes - 5, "aproximar(5) deveria diminuir a distância em 5"
+    t.afastar(5)
+    assert t.distancia == antes, "afastar(5) deveria voltar a distância ao valor de antes"
+    t.aproximar(1000)
+    assert t.distancia == 0, "A distância não pode ficar negativa"
+    t.afastar(1000)
+    assert t.distancia == TUBARAO_DISTANCIA_MAXIMA, "A distância não pode passar do máximo"
 
 
 def test_coletar_lata_conta_na_partida():
