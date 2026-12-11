@@ -100,7 +100,13 @@ O projeto foi organizado de forma modular, dividindo as responsabilidades entre 
 ### Estrutura de diretórios
 
 ```text
-operacao-boa-viagem/
+Projeto-IP-Operacao-Boa-Viagem/
+│
+├── main.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── teste_partida.py
 │
 ├── assets/
 │   ├── fontes/
@@ -108,36 +114,50 @@ operacao-boa-viagem/
 │   └── sons/
 │
 ├── docs/
-│   └── capturas/
+│   ├── capturas/
+│   ├── Operacao-Boa-Viagem-brand-guide-v2.pdf
+│   ├── mapa_projeto_operacao_boa_viagem.pdf
+│   ├── variaveis-do-programa.pdf
+│   └── agenda-nominal-operacao-boa-viagem.xlsx
 │
 ├── testes/
 │   └── testar.py
 │
-├── config.py
-├── main.py
-├── jogo.py
-├── telas.py
-├── hud.py
-├── partida.py
-│
-├── jogador.py
-├── fase_dados.py
-│
-├── tubarao.py
-├── cenas_tubarao.py
-│
-├── recursos.py
-├── objeto_mar.py
-├── coletaveis.py
-│
-├── perspectiva.py
-├── obstaculos.py
-├── fase.py
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+└── src/
+    ├── nucleo/
+    │   ├── config.py
+    │   ├── jogo.py
+    │   ├── partida.py
+    │   ├── recursos.py
+    │   └── perspectiva.py
+    │
+    ├── entidades/
+    │   ├── jogador.py
+    │   ├── tubarao.py
+    │   ├── objeto_mar.py
+    │   ├── coletaveis.py
+    │   └── obstaculos.py
+    │
+    ├── fase/
+    │   ├── fase.py
+    │   └── fase_dados.py
+    │
+    └── interface/
+        ├── hud.py
+        ├── telas.py
+        └── cenas_tubarao.py
 ```
+
+O código fica todo em `src/`, dividido em quatro pacotes (cada pasta tem um `__init__.py`):
+
+| Pasta | O que reúne |
+|---|---|
+| `src/nucleo/` | Configurações, loop principal, partida, carregamento de recursos e cálculo da perspectiva. |
+| `src/entidades/` | Jogador, tubarão e os objetos do mar (coletáveis e obstáculos). |
+| `src/fase/` | Montagem da fase e as posições fixas dos itens. |
+| `src/interface/` | HUD, telas e cenas de captura e vitória. |
+
+Os imports partem da raiz do projeto, por exemplo `from src.nucleo.config import *`. Por isso o jogo e os testes devem ser rodados da pasta principal.
 
 ### Responsabilidade dos principais arquivos
 
