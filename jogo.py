@@ -1,23 +1,7 @@
 """
 jogo.py — O "MOTOR": abre a janela, roda o loop e troca de tela
 =================================================================
-Dona: Bia H
-
-O LOOP DO JOGO (o coração de qualquer jogo):
-
-    enquanto o jogo estiver rodando:
-        1. ver eventos (teclas, fechar janela)  -> tela_atual.lidar_evento(...)
-        2. atualizar a lógica                   -> tela_atual.atualizar(dt)
-        3. desenhar tudo                        -> tela_atual.desenhar(...)
-        4. mostrar o desenho na janela          -> pygame.display.flip()
-
-Isso roda 60 vezes por segundo (FPS). "dt" é quanto tempo passou desde o
-quadro anterior (~0,016 s). Usando dt, a velocidade do jogo fica a mesma em
-computadores rápidos e lentos.
-
-ESTADOS: o jogo está sempre em UMA tela (menu, intro, jogando, vitoria,
-captura, derrota_tempo). O nome da tela atual fica em self.estado.
-
+ALuna: Beatriz Holanda
 """
 
 import pygame
