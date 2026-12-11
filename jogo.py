@@ -1,7 +1,7 @@
 """
 jogo.py — O "MOTOR": abre a janela, roda o loop e troca de tela
 =================================================================
-ALuna: Beatriz Holanda
+Aluna: Beatriz Holanda
 """
 
 import pygame
