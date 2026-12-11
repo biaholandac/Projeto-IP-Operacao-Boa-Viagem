@@ -1,6 +1,5 @@
 """
-partida.py — UMA PARTIDA (do começo da fase até vencer ou perder)
-===================================================================
+partida.py — Loop principal de uma partida até um dos 3 desfechos
 Dona: Bia H
 
 A Partida é o que junta tudo durante o jogo:
@@ -43,8 +42,6 @@ class Partida:
         self.resultado = None
         self.pausado = False 
         self.tremor = 0  
-
-    # ------------------------------------------------------------------
    
     def lidar_evento(self, evento):
         # Recebe uma tecla e repassa para o jogador (tecla P liga/desliga a pausa)
@@ -71,9 +68,7 @@ class Partida:
         self.verificar_colisoes()
         self.verificar_fim()
 
-    # ------------------------------------------------------------------
     # COLISÕES
-    # ------------------------------------------------------------------
     
     def verificar_colisoes(self):
         #vê se o jogador encostou em alguma coisa no mar
@@ -86,7 +81,7 @@ class Partida:
             if obj.faixa == self.jogador.faixa and abs(distancia) <= ALCANCE_COLISAO:
                 obj.ao_colidir(self)
 
-    # Métodos chamados PELOS OBJETOS quando colidem -------------------
+    # Métodos chamados pelos obj quando colidem
     def registrar_coleta(self, item):
         #Esse método é chamado por um coletavel, ele deve somar 1 a contagem, somar os pontos do item e afastar o tubarão
             
@@ -100,9 +95,8 @@ class Partida:
         self.batidas_em_boia += 1
         self.tubarao.aproximar(TUBARAO_APROXIMA_BOIA)
         self.tremor = 0.3
-    # ------------------------------------------------------------------
+
     # FIM DE JOGO
-    # ------------------------------------------------------------------
     
     def meta_cumprida(self):
         #cumprida se já coletou as latas e sacos
@@ -122,7 +116,6 @@ class Partida:
         elif self.cronometro.acabou() or self.fase.chegou_ao_fim(self.jogador.metros):
             self.resultado = 'derrota_tempo'
 
-    # ------------------------------------------------------------------
     def desenhar(self, tela):
         #desenha as coisas nessa ordem mar -> obj(mais longe p mais perto) -> tubarao -> jogador -> HUD
         
