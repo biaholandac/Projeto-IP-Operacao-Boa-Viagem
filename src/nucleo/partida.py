@@ -1,5 +1,4 @@
 """
-<<<<<<< HEAD:partida.py
 partida.py — Loop principal de uma partida até um dos 3 desfechos
 Dona: Bia H
 
@@ -16,11 +15,9 @@ Quando a partida acaba, self.resultado vira uma destas palavras
     "vitoria"        -> coletou 6 latas e 6 sacos
     "captura"        -> o tubarão pegou
     "derrota_tempo"  -> o tempo acabou (ou a pista acabou) sem cumprir a meta
-=======
 partida.py — UMA PARTIDA (do começo da fase até vencer ou perder)
 ===================================================================
 Aluna: Beatriz Holanda
->>>>>>> 3666beb81e02d2dd5fc4fa4b80aaf07f7379aa43:src/nucleo/partida.py
 """
 import pygame
 import random
