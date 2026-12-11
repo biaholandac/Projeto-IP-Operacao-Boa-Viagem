@@ -1,17 +1,7 @@
 """
 main.py — PONTO DE PARTIDA
 ===========================
-Dono: Bia H
-
-Para rodar, abra o terminal dentro da pasta do projeto e digite:
-
-    python3 main.py
-
-Este arquivo é pequeno de propósito: ele só cria o Jogo e manda rodar.
-Toda a lógica fica nos outros arquivos (veja o README.md).
-
-Por enquanto, rodar este arquivo abre só uma JANELA AZUL VAZIA. Isso serve
-para todo mundo conferir que o Python e o pygame estão funcionando.
+Aluna: Beatriz Holanda
 """
 
 from jogo import Jogo
