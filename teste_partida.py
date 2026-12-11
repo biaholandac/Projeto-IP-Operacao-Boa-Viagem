@@ -2,7 +2,7 @@ import pygame
 pygame.init()
 pygame.display.set_mode((960, 600))
 
-from partida import Partida
+from src.nucleo.partida import Partida
 
 p = Partida()
 print("criou a partida:", p.jogador, p.tubarao)
