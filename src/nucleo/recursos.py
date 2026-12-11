@@ -2,7 +2,9 @@
 import os
 import pygame
 
-PASTA_ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+# recursos.py fica em src/nucleo/, então sobe 3 pastas até a raiz do projeto
+PASTA_PROJETO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PASTA_ASSETS = os.path.join(PASTA_PROJETO, "assets")
 PASTA_IMAGENS = os.path.join(PASTA_ASSETS, "imagens")
 PASTA_SONS = os.path.join(PASTA_ASSETS, "sons")
 PASTA_FONTES = os.path.join(PASTA_ASSETS, "fontes")

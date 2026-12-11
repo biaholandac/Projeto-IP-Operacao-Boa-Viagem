@@ -19,8 +19,8 @@ import math
 import random
 import pygame
 
-from config import *
-import recursos
+from src.nucleo.config import *
+from src.nucleo import recursos
 
 
 TINTA_NOITE = (21, 23, 45)

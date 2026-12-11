@@ -1,7 +1,7 @@
 import pygame
-from config import *
-from perspectiva import projetar
-import recursos
+from src.nucleo.config import *
+from src.nucleo.perspectiva import projetar
+from src.nucleo import recursos
 class Tubarao:
     def __init__(self):
         #diretamente do config

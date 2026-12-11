@@ -8,9 +8,9 @@ import math
 import random
 import pygame
 
-from config import *
-from telas import Tela, texto_centralizado, texto_com_sombra, apertou, piscando, desenhar_cenario, ACEROLA, TINTA_NOITE, MAR, MAR_RASO
-import recursos
+from src.nucleo.config import *
+from src.interface.telas import Tela, texto_centralizado, texto_com_sombra, apertou, piscando, desenhar_cenario, ACEROLA, TINTA_NOITE, MAR, MAR_RASO
+from src.nucleo import recursos
 
 CAPTURA_TEMPO_MORDIDA = 0.6
 CAPTURA_ALCANCE_MORDIDA = 200

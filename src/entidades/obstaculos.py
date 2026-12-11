@@ -6,10 +6,10 @@ Aluna: Maria Lucia
 
 import pygame
 
-from config import *
-from objeto_mar import ObjetoDoMar
-from perspectiva import projetar
-import recursos
+from src.nucleo.config import *
+from src.entidades.objeto_mar import ObjetoDoMar
+from src.nucleo.perspectiva import projetar
+from src.nucleo import recursos
 
 import math 
 

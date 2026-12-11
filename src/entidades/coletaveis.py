@@ -5,9 +5,9 @@ coletaveis.py — OS ITENS QUE O JOGADOR COLETA
 Aluna: Clara Galamba
 """
 
-from config import *
-from objeto_mar import ObjetoDoMar
-import recursos
+from src.nucleo.config import *
+from src.entidades.objeto_mar import ObjetoDoMar
+from src.nucleo import recursos
 
 
 class Coletavel(ObjetoDoMar):

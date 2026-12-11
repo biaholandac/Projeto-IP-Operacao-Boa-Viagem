@@ -28,20 +28,20 @@ import sys
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
-# Deixa o Python achar os arquivos da pasta principal (config.py, jogo.py...)
+# Deixa o Python achar a pasta principal (onde estão main.py e src/)
 PASTA_PROJETO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PASTA_PROJETO)
 
 import pygame
 
-from config import *
-import fase_dados
-from objeto_mar import ObjetoDoMar
-from coletaveis import Coletavel, Lata, SacoPlastico, GarrafaVidro
-from obstaculos import Obstaculo, Boia, Piche
-from telas import Tela, TelaMenu, TelaIntro, TelaJogo, TelaDerrotaTempo
-from cenas_tubarao import TelaCaptura, TelaVitoria
-from jogador import Jogador
+from src.nucleo.config import *
+from src.fase import fase_dados
+from src.entidades.objeto_mar import ObjetoDoMar
+from src.entidades.coletaveis import Coletavel, Lata, SacoPlastico, GarrafaVidro
+from src.entidades.obstaculos import Obstaculo, Boia, Piche
+from src.interface.telas import Tela, TelaMenu, TelaIntro, TelaJogo, TelaDerrotaTempo
+from src.interface.cenas_tubarao import TelaCaptura, TelaVitoria
+from src.entidades.jogador import Jogador
 
 DT = 1 / FPS
 pygame.init()
@@ -64,7 +64,11 @@ def tecla(codigo):
 
 def test_todos_os_arquivos_importam():
     # Se algum arquivo tiver erro de digitação, o import lá em cima já quebra.
-    import main, jogo, partida, fase, hud, tubarao, recursos, perspectiva  # noqa: F401
+    import main  # noqa: F401
+    from src.nucleo import jogo, partida, recursos, perspectiva  # noqa: F401
+    from src.entidades import tubarao  # noqa: F401
+    from src.fase import fase  # noqa: F401
+    from src.interface import hud  # noqa: F401
 
 
 def test_heranca_dos_objetos_do_mar():
@@ -141,7 +145,7 @@ def test_jogador_anda_para_frente():
 
 
 def test_cronometro_texto():
-    from hud import Cronometro
+    from src.interface.hud import Cronometro
     c = Cronometro(120)
     assert c.texto() == "2:00"
     c.atualizar(30)
@@ -150,13 +154,13 @@ def test_cronometro_texto():
 
 def test_perspectiva_jogador_na_altura_certa():
     # Quando um objeto está na faixa do meio e bem na linha do jogador (z = 0), a sua função projetar precisa devolver o centro horizontal, a altura do jogador e escala 1.0
-    from perspectiva import projetar
+    from src.nucleo.perspectiva import projetar
     x, y, s = projetar(FAIXA_MEIO, 0)
     assert (x, y, s) == (CENTRO_X, JOGADOR_Y, 1.0)
 
 
 def test_tubarao_aproxima_e_afasta():
-    from tubarao import Tubarao
+    from src.entidades.tubarao import Tubarao
     t = Tubarao()
     antes = t.distancia
     t.aproximar(5)
@@ -178,7 +182,7 @@ def test_coletar_lata_conta_na_partida():
 
 
 def test_mergulhar_passa_por_baixo_da_boia():
-    from partida import Partida
+    from src.nucleo.partida import Partida
     p = Partida()
     p.jogador.mergulhar()
     Boia(FAIXA_MEIO, 10).ao_colidir(p)
@@ -186,7 +190,7 @@ def test_mergulhar_passa_por_baixo_da_boia():
 
 
 def test_meta_cumprida_vence():
-    from partida import Partida
+    from src.nucleo.partida import Partida
     p = Partida()
     p.contagem["lata"] = META_LATAS
     p.contagem["saco"] = META_SACOS

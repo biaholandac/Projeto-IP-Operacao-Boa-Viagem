@@ -4,7 +4,7 @@ perspectiva.py — CONVERTE "POSIÇÃO NO MAR" EM "POSIÇÃO NA TELA"
 Aluna: Maria Lucia
 """
 
-from config import (
+from src.nucleo.config import (
     NUM_FAIXAS,
     CENTRO_X,
     HORIZONTE_Y,

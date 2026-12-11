@@ -2,8 +2,8 @@
 config.py — CONSTANTES DO JOGO
 
 Como usar em outro arquivo:
-    from config import *          # importa todas as constantes
-    print(LARGURA)                # 960
+    from src.nucleo.config import *   # importa todas as constantes
+    print(LARGURA)                    # 960
 """
 
 

@@ -5,9 +5,9 @@ objeto_mar.py — CLASSE-MÃE DE TUDO QUE FICA PARADO NO MAR
 Aluna: Clara Galamba
 """
 
-from config import *
-from perspectiva import projetar, esta_visivel
-import recursos
+from src.nucleo.config import *
+from src.nucleo.perspectiva import projetar, esta_visivel
+from src.nucleo import recursos
 
 
 class ObjetoDoMar:

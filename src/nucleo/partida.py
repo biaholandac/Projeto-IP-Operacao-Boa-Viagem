@@ -22,11 +22,11 @@ Aluna: Beatriz Holanda
 import pygame
 import random
 
-from config import *
-from jogador import Jogador
-from tubarao import Tubarao
-from fase import Fase
-from hud import HUD, Cronometro
+from src.nucleo.config import *
+from src.entidades.jogador import Jogador
+from src.entidades.tubarao import Tubarao
+from src.fase.fase import Fase
+from src.interface.hud import HUD, Cronometro
 
 
 class Partida:

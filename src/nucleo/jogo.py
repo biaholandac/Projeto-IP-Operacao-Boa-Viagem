@@ -6,11 +6,11 @@ Aluna: Beatriz Holanda
 
 import pygame
 
-from config import *
-import recursos
-from partida import Partida
-from telas import TelaMenu, TelaIntro, TelaJogo, TelaDerrotaTempo
-from cenas_tubarao import TelaCaptura, TelaVitoria
+from src.nucleo.config import *
+from src.nucleo import recursos
+from src.nucleo.partida import Partida
+from src.interface.telas import TelaMenu, TelaIntro, TelaJogo, TelaDerrotaTempo
+from src.interface.cenas_tubarao import TelaCaptura, TelaVitoria
 
 
 class Jogo:

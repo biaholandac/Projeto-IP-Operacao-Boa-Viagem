@@ -5,12 +5,12 @@ Aluna: Beatriz Novo
 
 import pygame
 
-from config import *
-import recursos
-from perspectiva import projetar, esta_visivel
-from coletaveis import Lata, SacoPlastico, GarrafaVidro
-from obstaculos import Boia, Piche
-import fase_dados
+from src.nucleo.config import *
+from src.nucleo import recursos
+from src.nucleo.perspectiva import projetar, esta_visivel
+from src.entidades.coletaveis import Lata, SacoPlastico, GarrafaVidro
+from src.entidades.obstaculos import Boia, Piche
+from src.fase import fase_dados
 
 
 class Fase:

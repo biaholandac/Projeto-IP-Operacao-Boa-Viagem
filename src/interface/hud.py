@@ -5,8 +5,8 @@ Aluna: Beatriz Novo
 
 import pygame
 
-from config import *
-import recursos
+from src.nucleo.config import *
+from src.nucleo import recursos
 
 
 class Cronometro:

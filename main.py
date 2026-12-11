@@ -4,7 +4,7 @@ main.py — PONTO DE PARTIDA
 Aluna: Beatriz Holanda
 """
 
-from jogo import Jogo
+from src.nucleo.jogo import Jogo
 
 # Este "if" faz o jogo rodar só quando você executa ESTE arquivo
 # (e não quando outro arquivo faz "import main").
