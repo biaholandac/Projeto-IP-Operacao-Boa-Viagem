@@ -1,6 +1,8 @@
 
 """
 objeto_mar.py — CLASSE-MÃE DE TUDO QUE FICA PARADO NO MAR
+=========================================================
+Aluna: Clara Galamba
 """
 
 from config import *
