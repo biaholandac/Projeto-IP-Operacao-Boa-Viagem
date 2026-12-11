@@ -40,10 +40,10 @@ DISTANCIA_VISIVEL = 90.0
 
 # REGRAS DA FASE
 
-# segundos p cumprir a meta (2 minutos)
-TEMPO_LIMITE = 120
-META_LATAS = 6
-META_SACOS = 6
+# segundos p cumprir a meta (40 segundos)
+TEMPO_LIMITE = 40
+META_LATAS = 3
+META_SACOS = 3
 # (metros) distância em que jogador e objeto colidem
 ALCANCE_COLISAO = 1.0
 # (metros) profundidade faixa quadriculada
@@ -54,7 +54,7 @@ COLUNAS_LINHA_CHEGADA = 12
 # JOGADOR
 
 # m/s
-VELOCIDADE_NORMAL = 12.0
+VELOCIDADE_NORMAL = 18.0
 # garrafa de vidro: vel x 1.3
 MULTIPLICADOR_TURBO = 1.3
 # piche: vel x 0.75
@@ -79,9 +79,9 @@ TUBARAO_DISTANCIA_INICIAL = 25.0
 TUBARAO_DISTANCIA_MAXIMA = 35.0
 # abaixo disso: barbatana aparece + musica jaws
 TUBARAO_DISTANCIA_PERIGO = 12.0
-TUBARAO_VELOCIDADE = 12.2         
+TUBARAO_VELOCIDADE = 18.2         
 # metros que ele ganha quando o jogador bate na boia
-TUBARAO_APROXIMA_BOIA = 7.0
+TUBARAO_APROXIMA_BOIA = 10.0
 # metros que ele perde quando o jogador coleta um item
 TUBARAO_AFASTA_COLETA = 2.0       
 # segs aparece início
