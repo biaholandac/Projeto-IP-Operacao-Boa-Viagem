@@ -1,21 +1,7 @@
 """
 partida.py — UMA PARTIDA (do começo da fase até vencer ou perder)
 ===================================================================
-Dona: Bia H
-
-A Partida é o que junta tudo durante o jogo:
-    jogador + tubarão + fase (itens e obstáculos) + cronômetro + HUD
-
-A cada quadro, a tela de jogo (telas.py) chama:
-    partida.lidar_evento(evento) -> repassa as teclas para o jogador
-    partida.atualizar(dt)        -> mexe tudo e confere colisões e fim de jogo
-    partida.desenhar(tela)       -> desenha tudo na ordem certa
-
-Quando a partida acaba, self.resultado vira uma destas palavras
-(que também são nomes de telas em jogo.py):
-    "vitoria"        -> coletou 6 latas e 6 sacos
-    "captura"        -> o tubarão pegou
-    "derrota_tempo"  -> o tempo acabou (ou a pista acabou) sem cumprir a meta
+Aluna: Beatriz Holanda
 """
 import pygame
 import random
