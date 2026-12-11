@@ -1,14 +1,7 @@
 """
 obstaculos.py — O QUE ATRAPALHA O JOGADOR
 ===========================================
-Dono: Maria Lucia
-
-    Boia  -> o ÚNICO obstáculo. Bater nela aproxima o tubarão.
-             Se o jogador estiver MERGULHANDO, passa por baixo sem bater.
-    Piche -> mancha de óleo. Encostar deixa o jogador lento por alguns segundos.
-             (para fugir: trocar de faixa)
-
-As duas herdam de Obstaculo, que herda de ObjetoDoMar (ver objeto_mar.py).
+Aluna: Maria Lucia
 """
 
 import pygame

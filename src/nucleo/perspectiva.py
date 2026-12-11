@@ -1,7 +1,7 @@
 """
 perspectiva.py — CONVERTE "POSIÇÃO NO MAR" EM "POSIÇÃO NA TELA"
 =================================================================
-Dono: Maria Lucia
+Aluna: Maria Lucia
 """
 
 from config import (

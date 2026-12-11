@@ -1,14 +1,7 @@
 """
 cenas_tubarao.py — CENA DE CAPTURA (derrota) e CENA DE VITÓRIA
 =================================================================
-Dono: Luiza
-
-As duas cenas têm o tubarão como estrela, por isso ficam com a dona do tubarão:
-    TelaCaptura -> o tubarão encostou no jogador (derrota)
-    TelaVitoria -> mar limpo, o tubarão vai embora comendo peixes (vitória)
-
-São telas como as de telas.py: HERDAM de Tela e reescrevem os mesmos 4 métodos
-(ao_entrar, lidar_evento, atualizar, desenhar).
+Aluna: Luiza Severo
 """
 
 import math

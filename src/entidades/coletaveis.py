@@ -2,7 +2,7 @@
 """
 coletaveis.py — OS ITENS QUE O JOGADOR COLETA
 ===============================================
-Dono: Clara
+Aluna: Clara Galamba
 """
 
 from config import *
