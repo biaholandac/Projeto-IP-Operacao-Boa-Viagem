@@ -102,7 +102,7 @@ Principais responsabilidades:
 - Organizar as capturas de tela utilizadas na documentação.
 - Auxiliar na organização dos materiais do projeto, README e apresentação.
 
-### Bia H — Inicialização e controle geral do jogo
+### Beatriz Holanda — Inicialização e controle geral do jogo
 
 **Arquivos:** `main.py`, `jogo.py`, `partida.py`
 
@@ -117,7 +117,7 @@ Principais responsabilidades:
 - Integrar os sistemas de jogador, tubarão, HUD, fase e demais elementos.
 - Coordenar a lógica geral de funcionamento da partida.
 
-### Bia N — Jogador, HUD e montagem da fase
+### Beatriz Novo — Jogador, HUD e montagem da fase
 
 **Arquivos:** `jogador.py`, `hud.py`, `fase.py`
 
