@@ -1,7 +1,7 @@
 """
 cenas_tubarao.py — CENA DE CAPTURA (derrota) e CENA DE VITÓRIA
 =================================================================
-ALuna: Luiza Severo
+Aluna: Luiza Severo
 """
 
 import math
